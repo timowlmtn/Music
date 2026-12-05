@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1240" height="1250" viewBox="0 0 1240 1250" role="img" aria-labelledby="map-title map-description">
+  <title id="map-title">Wendake and the Wendat Confederacy, circa 1640</title>
+  <desc id="map-description">Two north-oriented schematic maps show Wendake northwest of the Haudenosaunee homelands. The regional view labels Lake Huron, Georgian Bay, Lake Erie, Lake Ontario, and the Seneca, Cayuga, Onondaga, Oneida, and Mohawk homelands. The detailed view shows historic Wendake between Georgian Bay and Lakes Couchiching and Simcoe. The Bear are on the western peninsula, the Deer near Orr Lake, the Cord on the Mount St. Louis Ridge, and the Rock near the lake narrows. The Ataronchronon lived around the Wye River and their standing as a fifth confederacy nation is debated. Selected villages and Sainte-Marie, the Jesuit mission founded in 1639, are marked. The Wendat survived the dispersal of 1649–50.</desc>
+  <defs>
+    <clipPath id="regional-frame"><rect width="1156" height="409" rx="10"/></clipPath>
+    <radialGradient id="haudenosaunee">
+      <stop offset="0" stop-color="#91b8ad" stop-opacity=".65"/>
+      <stop offset=".72" stop-color="#a2c3b7" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#a2c3b7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="map-frame"><rect width="827" height="562" rx="10"/></clipPath>
+    <radialGradient id="wendake">
+      <stop offset="0" stop-color="#d8ab65" stop-opacity=".45"/>
+      <stop offset=".67" stop-color="#e3b778" stop-opacity=".33"/>
+      <stop offset="1" stop-color="#e3b778" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="water-lines" width="16" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 8.5h16" stroke="#f5fbfa" stroke-width=".7" opacity=".45"/>
+    </pattern>
+    <g id="village"><circle r="5.2" fill="#913c2d" stroke="#fffbef" stroke-width="2"/></g>
+    <g id="mission"><path d="M0-7 7 0 0 7-7 0Z" fill="#15585a" stroke="#fffdf4" stroke-width="2"/></g>
+  </defs>
+  <style>
+    text { fill:#26322d; font-family:Arial, Helvetica, sans-serif; }
+    .serif { font-family:Georgia, 'Times New Roman', serif; }
+    .eyebrow { font-size:13px; font-weight:700; letter-spacing:2.4px; fill:#823c2c; }
+    .water { fill:#c4dbd7; stroke:#719691; stroke-width:1.2; }
+    .water-label { fill:#285b5c; font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:18px; }
+    .land-label { fill:#47574c; font-size:13px; font-weight:600; }
+    .halo { paint-order:stroke; stroke:#f9efd9; stroke-width:4.5px; stroke-linejoin:round; }
+    .community { fill:#73372a; font-family:Georgia, 'Times New Roman', serif; font-weight:700; font-size:15px; }
+    .place { font-size:14px; font-weight:700; }
+    .leader { fill:none; stroke:#727260; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+    .section { fill:#823c2c; font-size:12px; font-weight:700; letter-spacing:1.6px; }
+    .name { font-size:15px; font-weight:700; }
+    .detail { fill:#4d5850; font-size:13px; }
+  </style>
+
+  <rect width="1240" height="1250" fill="#fcfaf3"/>
+  <path d="M42 37h45" stroke="#903d2f" stroke-width="3"/>
+  <text x="101" y="42" class="eyebrow">THE HURON CAROL</text>
+  <text x="40" y="108" class="serif" font-size="66" font-weight="700">Wendake</text>
+  <text x="44" y="144" font-size="23">The homeland of the Wendat Confederacy, circa 1640</text>
+
+  <text x="43" y="181" class="section">LOWER GREAT LAKES</text>
+  <g transform="translate(42 196)" clip-path="url(#regional-frame)">
+    <rect width="1156" height="409" fill="#f6eed9"/>
+    <ellipse cx="829" cy="307" rx="348" ry="100" fill="url(#haudenosaunee)"/>
+
+    <g id="regional-waterways">
+      <path class="water" d="M0 0H533l-12 16-10 11 5 11-17 12 3 10-15 7 2 9-19 11-18 3-13 12-20 9-10-5-14 5-15-8-14 2-15-10-8-15-17-8-9-14-13-5-9-15-10-6-13 4 5 11 11 11 3 15 14 12 10 20-3 12-17 8-5 11-17 9-11 13-16 2-22 15-13 7-22 17-10 11-16 5-12 24-12 11-17 7-6 17-16 7-17 22-22 6-15 12H0Z"/>
+      <path class="water" d="M67 409l15-13 18-5 12-15 11 1 19-13 21-2 10-16 14 1 15-9 22 4 14-7 24 5 16-12 21 1 26-8 19 6 13-6 20 7 13-7 16 5 18-9 18 4 22-4 16 10 15-2 10 8 19-3 10 8 19-3 10 6-14 15-18 5-11 6-23 3-12 10-24 3-17 14-23 5-17 13-21 5-25 8Z"/>
+      <path class="water" d="M485 296c9-12 19-19 25-27l28-20 19-17 17-19 24-14 22-9 16-13 22-4 23-8 30 3 27-15 33-10 23 3 19-10 15 1 20-13 13 3 26-16 15-1 18-13 15 3-10 14-20 7-8 14-18 11-10 19-14 6-5 18-16 15-9 16-22 3-19 12-21 3-27-1-19 10-36 7-24-3-29 6-26 7-19-3-14 9-23 3-15 10-31 6-11 11-23 4-18 2-9-6Z"/>
+      <path class="water" d="M493 109q9-14 14-7l8-5q9 3 8 11l-9 11 1 9-12 7-14-5 4-7-5-8Z M503 96l1-7 8-4 3 5-6 8Z"/>
+      <path d="M914 99q30-7 51-33t43-29q21-5 39-22l35-19M548 339q19-8 19-16l3-27M894 269q11-8 27-7t29-8 23-2 24-6 24 2 26-1 25 9" fill="none" stroke="#719691" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M730 283l4 12-3 9 3 13-1 14 M751 278l-2 8 5 10-2 17 5 14 M768 285l3 12-1 11 4 9 M714 296l3 18m115-58 7-2 17 1 14-2 10 6-12 4-21-1-13-2Z" fill="none" stroke="#719691" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+
+    <g aria-label="Waterways and geographic reference points">
+      <text class="water-label" x="63" y="146" style="font-size:26px">Lake Huron</text>
+      <text class="water-label" x="359" y="44" style="font-size:20px">Georgian Bay</text>
+      <text class="water-label" x="702" y="215" text-anchor="middle" style="font-size:26px">Lake Ontario</text>
+      <text class="water-label" x="257" y="381" style="font-size:22px">Lake Erie</text>
+      <text class="water-label halo" x="957" y="87" transform="rotate(-25 957 87)" style="font-size:14px">St. Lawrence River</text>
+      <text class="water-label halo" x="926" y="239" style="font-size:14px">Mohawk River</text>
+      <text class="land-label" x="612" y="92" letter-spacing="1.1">PRESENT-DAY ONTARIO</text>
+      <text class="land-label" x="900" y="193" letter-spacing="1.1">PRESENT-DAY NEW YORK</text>
+    </g>
+
+    <g aria-label="Wendake and approximate Haudenosaunee homelands">
+      <rect x="428" y="69" width="85" height="64" rx="5" fill="#d89753" fill-opacity=".24" stroke="#853c2f" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="469" cy="98" r="5.6" fill="#913c2d" stroke="#fffbef" stroke-width="1.8"/>
+      <path class="leader" d="M513 107h28l10 12"/>
+      <text class="serif" x="556" y="129" style="fill:#73372a;font-size:29px;font-weight:700">Wendake</text>
+      <text class="land-label" x="558" y="150">Wendat homeland · Detail below</text>
+      <g fill="#245f60" stroke="#fbf8ec" stroke-width="1.6">
+        <circle cx="663" cy="313" r="5.3"/><circle cx="745" cy="320" r="5.3"/>
+        <circle cx="811" cy="292" r="5.3"/><circle cx="885" cy="278" r="5.3"/>
+        <circle cx="1015" cy="266" r="5.3"/>
+      </g>
+      <g class="place halo" text-anchor="middle" style="fill:#245858">
+        <text x="663" y="336">Seneca</text><text x="745" y="343">Cayuga</text>
+        <text x="811" y="315">Onondaga</text><text x="885" y="301">Oneida</text>
+        <text x="1015" y="289">Mohawk</text>
+      </g>
+      <text x="838" y="378" text-anchor="middle" class="serif" style="fill:#245858;font-size:23px;font-weight:700">Haudenosaunee Confederacy</text>
+      <text x="838" y="397" text-anchor="middle" class="detail">Approximate homelands of the Five Nations, west to east</text>
+    </g>
+    <g transform="translate(1113 49)" aria-label="North is up">
+      <text class="name" y="-14" text-anchor="middle">N</text>
+      <path d="M0-7 7 15 0 10-7 15Z" fill="#26322d"/>
+    </g>
+  </g>
+  <rect x="42" y="196" width="1156" height="409" rx="10" fill="none" stroke="#abafa0"/>
+
+  <text x="43" y="637" class="section">WENDAKE IN DETAIL</text>
+
+  <g transform="translate(42 653)" clip-path="url(#map-frame)">
+    <rect width="827" height="562" fill="#f6eed9"/>
+    <g id="historic-settlement-area">
+      <ellipse cx="407" cy="313" rx="286" ry="151" transform="rotate(9 407 313)" fill="url(#wendake)"/>
+      <ellipse cx="639" cy="373" rx="114" ry="74" transform="rotate(12 639 373)" fill="url(#wendake)" opacity=".62"/>
+    </g>
+
+    <g id="waterways">
+      <path id="georgian-bay" class="water" d="M-2-2H728L707 17 693 36 677 39 659 58 642 57 634 70 617 66 609 76 598 71 588 84 577 85 564 98 551 95 542 104 549 113 537 123 522 112 510 127 500 133 491 131 475 146 493 153 513 146 530 152 535 165 554 167 568 182 584 184 578 196 592 207 587 221 576 223 557 215 546 226 527 226 515 216 502 222 489 218 479 229 462 228 451 235 438 234 428 248 418 253 414 271 402 267 395 253 380 245 369 238 356 239 339 225 325 218 314 224 302 212 289 204 278 190 273 196 284 213 295 225 301 237 304 257 296 255 287 238 278 229 263 228 253 214 244 207 234 205 228 196 212 192 202 180 192 184 189 199 178 213 175 231 160 247 156 263 143 277 146 287 132 303 123 325 114 335 111 349 101 362 98 384 86 402 80 420 67 440 48 449 26 456 12 450-2 454Z"/>
+      <use xlink:href="#georgian-bay" fill="url(#water-lines)" style="fill:url(#water-lines);stroke:none"/>
+      <path class="water" d="M107 165 109 146 123 125 138 117 152 121 160 134 171 142 169 156 156 167 140 172 127 168 115 174Z" style="fill:#f6eed9"/>
+      <path class="water" d="M89 117 94 109 107 108 110 116 102 123 91 123Z M143 102l9-8 10 6-5 8-12 1Z M264 174l10-8 12 3 4 9-9 6-10-3Z M306 193l9-5 11 5 1 6-11 4Z M376 221l9-7 9 6-4 8-8 1Z M503 182l7-7 11 5-1 10-10 1Z" style="fill:#f6eed9"/>
+      <path d="M584 194c11-10 25-5 32-13s3-16 18-18 11-14 25-16 9-11 26-15 10-11 22-12 18-13 27-15M712 347c9-13 5-20 14-31s15-11 10-23 3-17-4-29-20-12-11-23 23-14 12-28-5-24-20-28-22-17-42-14-24-11-36-11" fill="none" stroke="#719691" stroke-width="2" stroke-linecap="round"/>
+      <path d="M414 270q-4 11 0 20t-5 25q-8 16 0 34t-15 28m-131 42q-8-15-26-17t-25 14q-23 8-35-2t-19 7q-16 21-35 13t-39-1q-9 4-17 7" fill="none" stroke="#719691" stroke-width="2" stroke-linecap="round"/>
+      <path class="water" d="M710 337c8 4 10 16 20 20 5 2 14 4 16 11s-4 11-2 18-6 14-11 21-12 15-20 13-8-10-12-17-9-8-9-16 4-14 2-20 0-17 7-20 4-9 9-10Z"/>
+      <path d="M717 417q-1 7 3 14" fill="none" stroke="#719691" stroke-width="3.5"/>
+      <path id="lake-simcoe" class="water" d="M720 429c10 6 17 17 27 19 13 3 18 16 29 18l18 3 14 11 21 9v75H623c6-8-1-17-12-18l-18-6-14-10-20-4c-7-2-8-8-1-9l20 1 17-8 18 1 15-11 16-3 13-17 18-6 4-13 13-10 3-13 10-6 6-11Z"/>
+      <use xlink:href="#lake-simcoe" style="fill:url(#water-lines);stroke:none"/>
+      <path class="water" d="M363 398q11-7 17-3t1 12q-9 6-18 3t0-12Z M410 289q9-4 13 3t-2 10q-10 5-12-2t1-11Z"/>
+    </g>
+
+    <g id="geography-labels">
+      <text class="water-label" x="67" y="74" font-size="33" style="font-size:33px">Georgian Bay</text>
+      <text class="water-label" x="69" y="98" style="font-size:15px">Lake Huron</text>
+      <text class="water-label" x="61" y="297" text-anchor="middle" transform="rotate(-64 61 297)" style="font-size:15px">Nottawasaga Bay</text>
+      <text class="water-label" x="472" y="187" style="font-size:15px" transform="rotate(5 472 187)">Matchedash Bay</text>
+      <text class="water-label" x="710" y="520" text-anchor="middle" style="font-size:27px">Lake Simcoe</text>
+      <text class="water-label halo" x="759" y="337" text-anchor="middle" style="font-size:14px"><tspan x="759">Lake</tspan><tspan x="759" dy="16">Couchiching</tspan></text>
+      <path class="leader" d="M749 357l-13 8"/>
+      <text class="water-label halo" x="390" y="414" style="font-size:13px">Orr Lake</text>
+      <text class="water-label halo" x="436" y="343" style="font-size:13px">Wye River</text>
+      <path class="leader" d="M430 339l-20-4"/>
+      <text class="land-label halo" x="174" y="131">Gahoendoe</text>
+      <text class="land-label halo" x="174" y="148" style="font-size:11px">Christian Island</text>
+      <path class="leader" d="M170 148l-9 4"/>
+      <text class="land-label" x="48" y="498" letter-spacing="1.2">TIONONTATÉ</text>
+      <text class="detail" x="48" y="516" style="font-size:12px">Wendat neighbours to the southwest</text>
+    </g>
+
+    <g id="nations-and-villages">
+      <text class="community halo" x="202" y="272">Bear Nation</text>
+      <text class="community halo" x="295" y="445">Deer Nation</text>
+      <text class="community halo" x="483" y="322">Cord Nation</text>
+      <text class="community halo" x="595" y="299">Rock Nation</text>
+      <text class="community halo" x="319" y="319">Ataronchronon</text>
+
+      <path class="leader" d="M192 304h23l16 10M276 390h53l19 10M490 401l16-12h20M640 399l22 10h20M465 261h-33l-17 15"/>
+      <use xlink:href="#village" x="231" y="314"/>
+      <text class="place halo" x="190" y="297">Ossossané</text>
+      <use xlink:href="#village" x="348" y="400"/>
+      <text class="place halo" x="274" y="384">Scanonaenrat</text>
+      <use xlink:href="#village" x="490" y="401"/>
+      <text class="place halo" x="525" y="394">Teanaustayé</text>
+      <use xlink:href="#village" x="682" y="409"/>
+      <text class="place halo" x="637" y="393">Contarea</text>
+      <use xlink:href="#mission" x="415" y="276"/>
+      <text class="place halo" x="470" y="246" fill="#15585a" style="fill:#15585a">Sainte-Marie</text>
+      <text class="land-label halo" x="470" y="264">Jesuit mission founded 1639</text>
+    </g>
+
+    <g transform="translate(778 51)" aria-label="North is up">
+      <text class="name" x="0" y="-19" text-anchor="middle">N</text>
+      <path d="M0-10 8 15 0 10-8 15Z" fill="#26322d"/>
+      <path d="M0-8v18l8 5Z" fill="#fcfaf3"/>
+      <path d="M0-10 8 15 0 10-8 15Z" fill="none" stroke="#26322d" stroke-width="1.2"/>
+    </g>
+  </g>
+  <rect x="42" y="653" width="827" height="562" rx="10" fill="none" stroke="#abafa0"/>
+
+  <g transform="translate(895 653)">
+    <rect width="303" height="562" rx="10" fill="#f4efe2" stroke="#d6d1bf"/>
+    <text class="section" x="23" y="36">COMMUNITIES OF WENDAKE</text>
+    <g transform="translate(23 67)">
+      <text class="name">Bear · Attignawantan</text>
+      <text class="detail" y="21">Western peninsula</text>
+    </g>
+    <g transform="translate(23 124)">
+      <text class="name">Deer · Tahontaenrat</text>
+      <text class="detail" y="21">Near Orr Lake</text>
+    </g>
+    <g transform="translate(23 181)">
+      <text class="name">Cord · Attigneenongnahac</text>
+      <text class="detail" y="21">Mount St. Louis Ridge</text>
+    </g>
+    <g transform="translate(23 238)">
+      <text class="name">Rock · Arendarhonon</text>
+      <text class="detail" y="21">Toward the lakes’ narrows</text>
+    </g>
+    <g transform="translate(23 295)">
+      <text class="name">Ataronchronon</text>
+      <text class="detail" y="21">Settlements in the Wye River lowlands</text>
+      <text class="detail" y="40">Their status as a fifth nation is debated.</text>
+    </g>
+    <path d="M23 365h257" stroke="#d6cbb6"/>
+    <text class="section" x="23" y="394">MAP KEY</text>
+    <use xlink:href="#village" x="31" y="421"/>
+    <text class="detail" x="48" y="425">Selected Wendat village</text>
+    <use xlink:href="#mission" x="31" y="449"/>
+    <text class="detail" x="48" y="453">Jesuit mission headquarters</text>
+    <ellipse cx="31" cy="478" rx="13" ry="10" fill="url(#wendake)"/>
+    <text class="detail" x="48" y="482">Approximate area of settlement</text>
+    <text class="detail" x="23" y="522">Schematic geography and site positions.</text>
+    <text class="detail" x="23" y="541">Waterways use present-day names.</text>
+  </g>
+
+</svg>
