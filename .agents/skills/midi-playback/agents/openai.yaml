@@ -1,0 +1,4 @@
+interface:
+  display_name: "MIDI Playback"
+  short_description: "Play MusicXML scores, MIDI, and notes"
+  default_prompt: "Use $midi-playback to play the requested local music."
