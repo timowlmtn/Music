@@ -38,3 +38,21 @@ The lyric sheet runs through four opening stanzas, the chorus, the flock’s cha
 | 17:24–19:26 | Chorus progression and descending bass | [Play clip](Rehearsal%20Clips/05%20-%20Chorus%20progression%20and%20descending%20bass.m4a) |
 | 20:25–20:49 | F minor on “resting place” | [Play clip](Rehearsal%20Clips/06%20-%20F%20minor%20on%20resting%20place.m4a) |
 | 22:23–28:09 | Bridge harmony, phrase shape, the “ghost D,” and G♯ augmented | [Play clip](Rehearsal%20Clips/07%20-%20Bridge%20harmony%20and%20the%20ghost%20D.m4a) |
+
+## Great Rd 12 song sections
+
+The clips follow the sung sections in recording order, with short pickups and chord tails. Gaps in the timestamps mark longer instrumental passages. The original performance is available in [Great Rd 12](Great%20Rd%2012.m4a).
+
+| Time in recording | Clip | What to listen for |
+| --- | --- | --- |
+| 00:26.08–00:50.36 | [Verse 1 - Morning was simple](Great%20Rd%2012%20-%20Song%20Sections/01%20-%20Verse%201%20-%20Morning%20was%20simple.m4a) | Opening verse |
+| 00:50.36–01:12.58 | [Verse 2 - And flying low](Great%20Rd%2012%20-%20Song%20Sections/02%20-%20Verse%202%20-%20And%20flying%20low.m4a) | The hawk hears the starling |
+| 01:12.58–01:34.36 | [Verse 3 - In the trees](Great%20Rd%2012%20-%20Song%20Sections/03%20-%20Verse%203%20-%20In%20the%20trees.m4a) | The flock warns the starling |
+| 01:49.50–02:06.58 | [Verse 4 - But sing she did](Great%20Rd%2012%20-%20Song%20Sections/04%20-%20Verse%204%20-%20But%20sing%20she%20did.m4a) | The hawk attacks |
+| 02:06.58–02:25.90 | [Chorus 1](Great%20Rd%2012%20-%20Song%20Sections/05%20-%20Chorus%201.m4a) | First chorus |
+| 02:44.34–03:01.73 | [Verse 5 - The flock flew up](Great%20Rd%2012%20-%20Song%20Sections/06%20-%20Verse%205%20-%20The%20flock%20flew%20up.m4a) | The flock gives chase |
+| 03:01.73–03:18.38 | [Chorus 2](Great%20Rd%2012%20-%20Song%20Sections/07%20-%20Chorus%202.m4a) | Chorus after the chase |
+| 03:35.08–03:52.34 | [Bridge take 1 - Earlier chord attempt](Great%20Rd%2012%20-%20Song%20Sections/08%20-%20Bridge%20take%201%20-%20Earlier%20chord%20attempt.m4a) | “The hawk…” with the earlier chords |
+| 03:52.34–04:09.40 | [Chorus 3](Great%20Rd%2012%20-%20Song%20Sections/09%20-%20Chorus%203.m4a) | Chorus after bridge take 1 |
+| 04:09.40–04:26.65 | [Bridge take 2 - Intended chords](Great%20Rd%2012%20-%20Song%20Sections/10%20-%20Bridge%20take%202%20-%20Intended%20chords.m4a) | **Reference take.** Am – G♯aug – C/E – F♯ø7 – F – Fm |
+| 04:26.65–04:48.35 | [Chorus 4 - Final chorus](Great%20Rd%2012%20-%20Song%20Sections/11%20-%20Chorus%204%20-%20Final%20chorus.m4a) | Chorus after bridge take 2, including the closing chord |
