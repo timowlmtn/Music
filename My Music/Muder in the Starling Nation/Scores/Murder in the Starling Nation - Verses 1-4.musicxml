@@ -20,8 +20,8 @@
       <tenths>40</tenths>
     </scaling>
     <page-layout>
-      <page-height>1234</page-height>
-      <page-width>1597</page-width>
+      <page-height>1597</page-height>
+      <page-width>1234</page-width>
       <page-margins type="both">
         <left-margin>55</left-margin>
         <right-margin>55</right-margin>
@@ -32,11 +32,11 @@
   </defaults>
   <credit page="1">
     <credit-type>title</credit-type>
-    <credit-words font-size="24" justify="center" valign="top" default-x="798" default-y="1180">Murder in the Starling Nation</credit-words>
+    <credit-words font-size="24" justify="center" valign="top" default-x="617" default-y="1543">Murder in the Starling Nation</credit-words>
   </credit>
   <credit page="1">
     <credit-type>subtitle</credit-type>
-    <credit-words font-size="13" justify="center" valign="top" default-x="798" default-y="1142">Verses 1–4</credit-words>
+    <credit-words font-size="13" justify="center" valign="top" default-x="617" default-y="1505">Verses 1–4</credit-words>
   </credit>
   <part-list>
     <score-part id="P1">
@@ -647,7 +647,7 @@
       </barline>
     </measure>
     <measure number="9">
-      <print new-page="yes" />
+      <print new-system="yes" />
       <direction placement="above">
         <direction-type>
           <rehearsal enclosure="none" font-weight="bold">Verse 2</rehearsal>
@@ -1774,7 +1774,7 @@
       </barline>
     </measure>
     <measure number="25">
-      <print new-page="yes" />
+      <print new-system="yes" />
       <direction placement="above">
         <direction-type>
           <rehearsal enclosure="none" font-weight="bold">Verse 4</rehearsal>
@@ -3421,7 +3421,7 @@
       </barline>
     </measure>
     <measure number="9">
-      <print new-page="yes" />
+      <print new-system="yes" />
       <note>
         <pitch>
           <step>C</step>
@@ -5403,7 +5403,7 @@
       </barline>
     </measure>
     <measure number="25">
-      <print new-page="yes" />
+      <print new-system="yes" />
       <note>
         <pitch>
           <step>C</step>
