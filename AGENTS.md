@@ -1,6 +1,8 @@
 # Music project
 
-Use this directory as the working directory for this music project.
+Use `/Users/timburns/PycharmProjects/Music` as the working directory and the home for project context across Music sessions.
+
+Save Music project notes, arrangement decisions, and work in progress in this folder. Keep notes for a specific song alongside that song's files. When opening the Music project, read the relevant local files before continuing earlier work.
 
 ## The Huron Carol
 
