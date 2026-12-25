@@ -4,7 +4,8 @@ Run `make` from the project root to list the current playback scores.
 
 | Command | Score |
 | --- | --- |
-| `make hoppipolla-satb` (or `make hoppipolla`) | Hoppípolla in B♭ major, SATB choir and piano |
+| `make hoppipolla-satb` (or `make hoppipolla`) | Hoppípolla in B♭ major, Icelandic SATB choir and piano |
+| `make hoppipolla-satb-english` | Hoppípolla in B♭ major, English SATB choir and piano |
 | `make huron-carol` | The Huron Carol in F minor, lead alto and piano |
 | `make murder-in-the-starling-nation` | Murder in the Starling Nation, full final score |
 | `make the-layers` | The Layers, tenor and piano, based on Loftið varð skyndilega kalt |
