@@ -1,5 +1,11 @@
 # Music
 
+This is an agent-assisted music workshop led by Tim Burns. It brings together transcriptions made from recordings, scores, and tablature, arrangements for different voices and instruments, and original compositions developed through drafts, lessons, and rehearsals.
+
+Tim makes the musical decisions and works with agents to turn source material and ideas into editable MusicXML scores, printable PDFs, and playback files. Each piece’s notes trace how it developed and credit the teachers and collaborators who contributed.
+
+Start with the [catalog](#catalog) to find a piece and its scores. Open the README in the piece’s folder to see how it was made, or follow the [playback instructions](#setup-and-playback) to hear a score.
+
 ## Catalog
 
 | Piece                         | Description                                                                                          | Folder and notes                                                                                                                | Current scores                                                                                                                                                                                                                                                                                                                                  | Playback                                                                                                         |
