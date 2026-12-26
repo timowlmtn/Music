@@ -54,7 +54,14 @@ Guardian*](https://www.theguardian.com/music/2011/jun/14/joy-division-ian-curtis
    score, the voice and lyrics enter on their own staff at measure 33, and the right hand continues to play the
    guitar-derived line.
 
-The [editable MusicXML](Ceremony%20-%20Voice%20and%20Piano.musicxml)
-and [printable PDF](Ceremony%20-%20Voice%20and%20Piano.pdf) are the current voice-and-piano scores. The
-saved [four-string bass tab](%281%29%20OFFICIAL%20CEREMONY%20CHORDS%20%26%20TABS%20by%20Joy%20Division%20%40%20Ultimate-Guitar.Com.pdf)
+The saved [four-string bass tab](%281%29%20OFFICIAL%20CEREMONY%20CHORDS%20%26%20TABS%20by%20Joy%20Division%20%40%20Ultimate-Guitar.Com.pdf)
 is the last Ultimate Guitar export.
+
+## Scores and playback
+
+- [Three-page print score](Ceremony%20-%20Voice%20and%20Piano.pdf) · [Editable compact MusicXML](Ceremony%20-%20Voice%20and%20Piano%20-%20Compact.musicxml)
+- [Through-written MusicXML](Ceremony%20-%20Voice%20and%20Piano.musicxml) for `make ceremony` playback
+
+The compact score uses repeat signs and alternate endings for the second interlude and the bass solo. After the
+second interlude’s second ending, D.S. al Coda sends you back to the chorus sign on page 2. Sing the four bars
+shared by both choruses, then follow To Coda to page 3. That route preserves all 143 performed bars.
