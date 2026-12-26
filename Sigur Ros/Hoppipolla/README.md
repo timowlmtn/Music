@@ -31,10 +31,16 @@
 
 The PDF skill guided inspection of the source score and proofing of the finished pages. A one-off Python conversion used `pdfplumber` to read the piano notation from the PDF and `xml.etree.ElementTree` to write and edit MusicXML. Verovio engraved the choral score, and `svglib` and ReportLab assembled the print PDF. The MusicXML is the editable score for future revisions.
 
-From the repository root, run `make hoppipolla-solo-english` for the tenor solo, `make hoppipolla-satb-english` for the English choir score, or `make hoppipolla-satb` for the Icelandic choir score. The project’s MIDI Playback skill documents the Python runtime. The player uses `music21` to convert the score to MIDI and FluidSynth with the GeneralUser GS SoundFont to render the piano and voice patches. [MIDI Playback skill](../.agents/skills/midi-playback/SKILL.md) · [Python player](../tools/play_midi.py)
+From the repository root, run `make hoppipolla-solo-english` for the tenor solo, `make hoppipolla-satb-english` for the English choir score, or `make hoppipolla-satb` for the Icelandic choir score. The project’s MIDI Playback skill documents the Python runtime. The player uses `music21` to convert the score to MIDI and FluidSynth with the GeneralUser GS SoundFont to render the piano and voice patches. [MIDI Playback skill](../../.agents/skills/midi-playback/SKILL.md) · [Python player](../../tools/play_midi.py)
 
 The English WAV is a **3:09 stereo rehearsal render at 44.1 kHz**. The choir patches sound the written pitches. The English words are in the PDF and MusicXML. To render a fresh copy, choose an unused output path and run this command from the repository root.
 
 ```sh
 make hoppipolla-satb-english PLAY_FLAGS='--no-play --wav-out /tmp/hoppipolla-english.wav'
 ```
+
+## Original conversion notes
+
+The PDF skill guided visual review of the official piano PDF and the lyric overlay. A one-off Python conversion used `pdfplumber` to read the score's embedded noteheads, stems, beams, staff lines, and barlines. Python's `xml.etree.ElementTree` wrote the piano MusicXML and then added four independent vocal parts for the choir arrangement. Verovio engraved the SATB MusicXML, and Python used `svglib` and ReportLab to lay out the printable score.
+
+The eleven-measure piano intro keeps the opening and the final piano lead-in. The tenor enters over Dm in measure 12 and uses the lower octave discussed for rehearsal. In the chorus, the tenor calls in measure 29 and holds the last syllable into the soprano and alto answer in measure 30. The tenor calls again over the bass entrance in measure 33. The altos then carry the response under a soprano descant. The choir builds to SATB over the piano outro. The four solo calls occupy measures 48–51, followed by the shared closing phrase and diminuendo. The standalone tenor MusicXML uses the same measure numbers as the full score.

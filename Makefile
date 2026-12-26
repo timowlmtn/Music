@@ -22,9 +22,9 @@ hoppipolla: hoppipolla-satb
 
 ceremony: SCORE := Joy Division/Ceremony/Ceremony - Voice and Piano.musicxml
 
-hoppipolla-satb: SCORE := Sigur Ros/Hoppipolla - Bb Major - SATB and Piano.musicxml
-hoppipolla-satb-english: SCORE := Sigur Ros/Hoppipolla - Bb Major - SATB and Piano - English.musicxml
-hoppipolla-solo-english: SCORE := Sigur Ros/Hoppipolla - Bb Major - Tenor Solo and Piano - English.musicxml
+hoppipolla-satb: SCORE := Sigur Ros/Hoppipolla/Hoppipolla - Bb Major - SATB and Piano.musicxml
+hoppipolla-satb-english: SCORE := Sigur Ros/Hoppipolla/Hoppipolla - Bb Major - SATB and Piano - English.musicxml
+hoppipolla-solo-english: SCORE := Sigur Ros/Hoppipolla/Hoppipolla - Bb Major - Tenor Solo and Piano - English.musicxml
 huron-carol: SCORE := Bruce Cockburn/The Huron Carol/MusicXML/The Huron Carol - F Minor - Lead Alto and Piano.musicxml
 murder-in-the-starling-nation: SCORE := My Music/Muder in the Starling Nation/Scores/Murder in the Starling Nation - Final.musicxml
 the-layers: SCORE := Olafur Arnaulds/loftid-verdur-skyndilega-kalt/The Layers - Tenor and Piano.musicxml

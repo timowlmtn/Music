@@ -11,6 +11,10 @@ solo performance on September 11, 2026, and posted it on October 26 as part of *
   chords above the lyrics.
 - [Editable chords and lyrics](I%20Want%20To%20Be%20Lost.md)
 
+## Chart preparation
+
+The song folder pairs the KEXP solo performance reference with an editable Markdown chord chart and a single-page print edition. The chart places guitar chords above the words and preserves the section labels. The folder contains a chord sheet for guitar and voice.
+
 ## Connection to Wildwood
 
 *Wildwood* is LAIKA’s 2026 stop-motion feature directed by Travis Knight, based on Colin Meloy’s novel illustrated by

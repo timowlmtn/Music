@@ -2,6 +2,16 @@
 
 Lyrics and arrangement notes from a 28:09 songwriting rehearsal at First Unitarian Church of Providence. The song follows a starling lured by a hawk, and the flock that witnesses her fall, drives him away, and answers his final call with “Shame to thee.”
 
+## Composition and rehearsal
+
+**Composer** Tim Burns.
+
+Tim develops original music with feedback from his teacher, Asa Spring. The rehearsal transcript uses unlabeled speakers, so the notes below attribute the decisions to the rehearsal as a whole. It records choices about space in the verses, the chorus’s descending bass, and the change of harmony for the hawk’s final stanza. The later *Great Rd 12* recording preserves the form and two bridge takes, including the intended chords.
+
+The current full draft gathers the separately notated verses, chorus, bridge, and final chorus. [Editable full score](Scores/Murder%20in%20the%20Starling%20Nation%20-%20Final.musicxml) · [Print score](Scores/Murder%20in%20the%20Starling%20Nation%20-%20Final.pdf) · [Section drafts](Scores/)
+
+Run `make murder-in-the-starling-nation` from the project root to audition the full draft.
+
 ## Sources
 
 - Use the typed lyric sheet for the printed wording and stanza order. [Google Doc](https://docs.google.com/document/d/1mWog5SUBl4sL22HKX2nc3iqdh2_JQT-NJCX9LpOAN-Y/edit?tab=t.0#heading=h.94ct1n77nmz4)

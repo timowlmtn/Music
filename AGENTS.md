@@ -1,15 +1,25 @@
 # Music project
 
-Use `/Users/timburns/PycharmProjects/Music` as the working directory and the home for project context across Music sessions.
+Use the Music repository root as the working directory. Read the root catalog and the relevant piece’s notes before
+continuing earlier work.
 
-Save Music project notes, arrangement decisions, and work in progress in this folder. Keep notes for a specific song alongside that song's files. When opening the Music project, read the relevant local files before continuing earlier work.
+## Catalog and piece notes
 
-## The Huron Carol
-
-- Edit the current F-minor score in `The Huron Carol/MusicXML/The Huron Carol - F Minor - Lead Alto and Piano.musicxml`.
-- Save the corresponding print edition in `The Huron Carol/PDF/The Huron Carol - F Minor - Lead Alto and Piano.pdf`.
-- The current arrangement opens with an alto solo and continues through Wendat, French, and English with lead, alto descant, and piano.
+- Keep the root [README.md](README.md) as the catalog of the entire project. Give each piece a short description and
+  link to its folder, piece README, current score or source materials, and playback command where available. Keep shared
+  setup and playback instructions at the root.
+- Keep detailed notes in a `README.md` in each piece’s folder. Document the process actually used, including
+  transcription from a recording or score, arrangement work, or original composition. Link relevant sources, drafts, and
+  current editions, and record musical decisions that help someone pick up the work. If a collection shares a score
+  folder, give each piece a notes folder and link to the shared score files.
+- Credit Tim Burns as composer of his original work under `My Music`. Acknowledge Asa Spring’s teaching or collaboration
+  for a piece when the project notes or Tim identify his role. Attribute specific musical suggestions only when the
+  source identifies who made them.
+- When adding or revising a piece, update its README and its root catalog entry as needed. Check that the relative links
+  resolve and that documented playback commands select the intended scores.
 
 ## MIDI playback
 
-Use the [MIDI Playback skill](.agents/skills/midi-playback/SKILL.md) to play scores, MIDI files, or individual notes and chords. Run `.midi-runtime/python/bin/python tools/play_midi.py "<score or MIDI path>"` from the project root. Use the latest MusicXML when auditioning a score after edits.
+Use the [MIDI Playback skill](.agents/skills/midi-playback/SKILL.md) to play scores, MIDI files, or individual notes and
+chords. Run `.midi-runtime/python/bin/python tools/play_midi.py "<score or MIDI path>"` from the project root. Use the
+latest MusicXML when auditioning a score after edits.
