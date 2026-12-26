@@ -8,7 +8,7 @@ PLAY_FLAGS ?=
 
 help:
 	@printf '%s\n' \
-	  'make play (or make ceremony)        Ceremony, voice, guitar, and bass' \
+	  'make play (or make ceremony)        Ceremony, voice and piano' \
 	  'make hoppipolla-satb                 Hoppípolla, full SATB and piano' \
 	  'make hoppipolla-satb-english         Hoppípolla, English SATB and piano' \
 	  'make hoppipolla-solo-english         Hoppípolla, English tenor solo and piano' \
@@ -20,7 +20,7 @@ play: ceremony
 
 hoppipolla: hoppipolla-satb
 
-ceremony: SCORE := Joy Division/Ceremony/Ceremony - Vocal Lead Sheet.musicxml
+ceremony: SCORE := Joy Division/Ceremony/Ceremony - Voice and Piano.musicxml
 
 hoppipolla-satb: SCORE := Sigur Ros/Hoppipolla - Bb Major - SATB and Piano.musicxml
 hoppipolla-satb-english: SCORE := Sigur Ros/Hoppipolla - Bb Major - SATB and Piano - English.musicxml
