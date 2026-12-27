@@ -53,6 +53,9 @@ Guardian*](https://www.theguardian.com/music/2011/jun/14/joy-division-ian-curtis
    hand follows the bass transcription. The first piano draft carried the sung melody in the right hand. In the current
    score, the voice and lyrics enter on their own staff at measure 33, and the right hand continues to play the
    guitar-derived line.
+4. In the lighter piano revision, short rests and a mix of quarters and eighths replace long strings of repeated
+   bass attacks. The opening bass figure, bass pitch changes, and ties keep their original timing. The walk-ups in
+   the bass solo and outro stay intact, with a light tenuto where the bass arrives on G.
 
 The saved [four-string bass tab](%281%29%20OFFICIAL%20CEREMONY%20CHORDS%20%26%20TABS%20by%20Joy%20Division%20%40%20Ultimate-Guitar.Com.pdf)
 is the last Ultimate Guitar export.
