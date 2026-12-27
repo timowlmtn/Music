@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 
 import streamlit as st
 
+from score_follow import write_score_manifest
+
 
 TOOLS = Path(__file__).resolve().parent
 PROJECT = TOOLS.parent
@@ -46,20 +48,39 @@ def audio_cache() -> TemporaryDirectory:
     return TemporaryDirectory(prefix="wav-player-", dir=static)
 
 
-def render_wav(score: Score) -> str:
+def render_wav(score: Score) -> Path:
     digest = sha256()
     for source in (PROJECT / score.path, PROJECT / "Makefile", TOOLS / "play_midi.py"):
         digest.update(source.read_bytes())
 
     cache = Path(audio_cache().name)
     wav = cache / f"{score.target}-{digest.hexdigest()[:20]}.wav"
-    if not wav.is_file():
+    midi = wav.with_suffix(".mid")
+    if not wav.is_file() or not midi.is_file():
         with TemporaryDirectory(dir=cache) as render_dir:
             output = Path(render_dir) / "score.wav"
-            flags = shlex.join(("--no-play", "--wav-out", str(output))).replace("$", "$$")
+            midi_output = output.with_suffix(".mid")
+            flags = shlex.join(
+                ("--no-play", "--wav-out", str(output), "--midi-out", str(midi_output))
+            ).replace("$", "$$")
             run_make(score.target, f"PLAY_FLAGS={flags}")
+            midi_output.replace(midi)
             output.replace(wav)
-    return f"app/static/{cache.name}/{wav.name}"
+    return wav
+
+
+def render_sheet(score: Score, wav: Path) -> Path:
+    manifest = wav.with_suffix(".json")
+    if not manifest.is_file():
+        with TemporaryDirectory(dir=wav.parent) as render_dir:
+            output = Path(render_dir) / manifest.name
+            write_score_manifest(PROJECT / score.path, wav.with_suffix(".mid"), output)
+            output.replace(manifest)
+    return manifest
+
+
+def static_url(asset: Path) -> str:
+    return f"app/static/{asset.parent.name}/{asset.name}"
 
 
 def main() -> None:
@@ -81,11 +102,17 @@ def main() -> None:
     previous = st.session_state.get(PLAYER_KEY)
     target = getattr(previous, "target", None)
     score = scores.get(target, next(iter(scores.values())))
-    source, error_message = "", ""
+    source, error_message, sheet_source, sheet_error = "", "", "", ""
     try:
-        source = render_wav(score)
+        wav = render_wav(score)
+        source = static_url(wav)
     except (OSError, RuntimeError) as error:
         error_message = f"Could not render the WAV. {error}"
+    else:
+        try:
+            sheet_source = static_url(render_sheet(score, wav))
+        except (OSError, RuntimeError, ValueError) as error:
+            sheet_error = f"Could not render the score. {error}"
 
     player = st.components.v2.component(
         "music-wav-player",
@@ -102,6 +129,8 @@ def main() -> None:
             "scorePath": score.path,
             "source": source,
             "error": error_message,
+            "sheetSource": sheet_source,
+            "sheetError": sheet_error,
         },
         on_target_change=lambda: None,
     )
@@ -133,7 +162,10 @@ PLAYER_HTML = """
 </section>
 <section class="sheet" aria-labelledby="score-heading">
   <h2 id="score-heading">Score</h2>
-  <canvas id="score-canvas" aria-label="Score display"></canvas>
+  <div id="score-canvas" role="region" aria-label="Score display" tabindex="0">
+    <p id="score-status" role="status"></p>
+    <div id="score-pages"></div>
+  </div>
 </section>
 """
 
@@ -143,7 +175,7 @@ PLAYER_CSS = """
   color: var(--st-text-color);
   font-family: var(--st-font, system-ui, sans-serif);
 }
-.player, canvas {
+.player, #score-canvas {
   border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   border-radius: .8rem;
 }
@@ -174,7 +206,24 @@ button:disabled { opacity: .45; cursor: default; }
 #time, #rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sheet { margin-top: 1.25rem; }
 h2 { font-size: 1.25rem; margin: 0 0 .55rem; }
-canvas { display: block; box-sizing: border-box; width: 100%; height: clamp(18rem, 44vh, 34rem); }
+#score-canvas {
+  box-sizing: border-box;
+  height: clamp(20rem, 51vh, 38rem);
+  overflow: auto;
+  background: var(--st-secondary-background-color);
+}
+#score-status { margin: 1rem; }
+#score-status:empty { display: none; }
+#score-pages > svg {
+  display: block;
+  width: 100%;
+  min-width: 35rem;
+  height: auto;
+  background: #fff;
+}
+#score-pages > svg + svg { margin-top: .6rem; }
+#score-pages .is-sounding .notehead { fill: #b52a46; stroke: #b52a46; stroke-width: 22; }
+#score-pages .is-sounding .stem { stroke: #b52a46; }
 @media (max-width: 420px) {
   .controls { align-items: stretch; flex-direction: column; gap: .8rem; }
 }

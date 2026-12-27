@@ -67,8 +67,8 @@ make play
 ```
 
 Open [the local player](http://127.0.0.1:8501). Pick a song, wait for **Ready**, and press **Start**. **Stop** returns to
-the beginning. **Tempo** is a percentage of the score’s original tempo and can change during playback. The blank
-**Score** canvas is reserved for the sheet music.
+the beginning. **Tempo** is a percentage of the score’s original tempo and can change during playback. The
+**Score** panel highlights the sounding notes across the staves and scrolls to the current system as you play.
 
 The song list comes from `make list-scores`, so new score targets in `PLAY_TARGETS` appear automatically. Rendered WAVs
 are reused during the app session and stored in an ignored temporary folder.
