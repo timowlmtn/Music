@@ -13,7 +13,7 @@ Start with the [catalog](#catalog) to find a piece and its scores. Open the READ
 | The Huron Carol               | F minor for lead alto and piano, with Wendat, French, and English.                                   | [Folder](Bruce%20Cockburn/The%20Huron%20Carol/) · [Notes](Bruce%20Cockburn/The%20Huron%20Carol/README.md)                       | [MusicXML](Bruce%20Cockburn/The%20Huron%20Carol/MusicXML/The%20Huron%20Carol%20-%20F%20Minor%20-%20Lead%20Alto%20and%20Piano.musicxml) · [PDF](Bruce%20Cockburn/The%20Huron%20Carol/PDF/The%20Huron%20Carol%20-%20F%20Minor%20-%20Lead%20Alto%20and%20Piano.pdf)                                                                                | `make huron-carol`                                                                                               |
 | I Want To Be Lost             | Colin Meloy’s guitar-and-voice chord chart.                                                          | [Folder](Colin%20Meloy/I%20Want%20To%20Be%20Lost/) · [Notes](Colin%20Meloy/I%20Want%20To%20Be%20Lost/README.md)                 | [Editable chart](Colin%20Meloy/I%20Want%20To%20Be%20Lost/I%20Want%20To%20Be%20Lost.md) · [PDF](Colin%20Meloy/I%20Want%20To%20Be%20Lost/I%20Want%20To%20Be%20Lost%20-%20Guitar%20Chord%20Sheet.pdf)                                                                                                                                              | —                                                                                                                |
 | The Mariner’s Revenge Song    | Spanish adaptation for voice and guitar in A minor.                                                  | [Folder](Colin%20Meloy/The%20Mariner%27s%20Revenge/) · [Notes](Colin%20Meloy/The%20Mariner%27s%20Revenge/README.md)             | [PDF](Colin%20Meloy/The%20Mariner%27s%20Revenge/la_venganza_del_marinero.pdf)                                                                                                                                                                                                                                                                   | —                                                                                                                |
-| Ceremony                      | Joy Division song arranged for voice and piano, with a three-page print score.                                                      | [Folder](Joy%20Division/Ceremony/) · [Notes](Joy%20Division/Ceremony/README.md)                                                 | [MusicXML](Joy%20Division/Ceremony/Ceremony%20-%20Voice%20and%20Piano.musicxml) · [PDF](Joy%20Division/Ceremony/Ceremony%20-%20Voice%20and%20Piano.pdf)                                                                                                                                                                                         | `make ceremony` or `make play`                                                                                   |
+| Ceremony                      | Joy Division song arranged for voice and piano, with a three-page print score.                                                      | [Folder](Joy%20Division/Ceremony/) · [Notes](Joy%20Division/Ceremony/README.md)                                                 | [MusicXML](Joy%20Division/Ceremony/Ceremony%20-%20Voice%20and%20Piano.musicxml) · [PDF](Joy%20Division/Ceremony/Ceremony%20-%20Voice%20and%20Piano.pdf)                                                                                                                                                                                         | `make ceremony`                                                                                                  |
 | Murder in the Starling Nation | Original song by Tim Burns. The full draft follows the verse, chorus, and bridge rehearsal work.     | [Folder](My%20Music/Muder%20in%20the%20Starling%20Nation/) · [Notes](My%20Music/Muder%20in%20the%20Starling%20Nation/README.md) | [MusicXML](My%20Music/Muder%20in%20the%20Starling%20Nation/Scores/Murder%20in%20the%20Starling%20Nation%20-%20Final.musicxml) · [PDF](My%20Music/Muder%20in%20the%20Starling%20Nation/Scores/Murder%20in%20the%20Starling%20Nation%20-%20Final.pdf)                                                                                             | `make murder-in-the-starling-nation`                                                                             |
 | Hoppípolla                    | B♭-major SATB and piano in Icelandic and English, plus an English tenor solo edition.                | [Folder](Sigur%20Ros/Hoppipolla/) · [Notes](Sigur%20Ros/Hoppipolla/README.md)                                                   | [Icelandic SATB](Sigur%20Ros/Hoppipolla/Hoppipolla%20-%20Bb%20Major%20-%20SATB%20and%20Piano.pdf) · [English SATB](Sigur%20Ros/Hoppipolla/Hoppipolla%20-%20Bb%20Major%20-%20SATB%20and%20Piano%20-%20English.pdf) · [English tenor solo](Sigur%20Ros/Hoppipolla/Hoppipolla%20-%20Bb%20Major%20-%20Tenor%20Solo%20and%20Piano%20-%20English.pdf) | `make hoppipolla-satb` (or `make hoppipolla`), `make hoppipolla-satb-english`, or `make hoppipolla-solo-english` |
 | The Layers                    | Tenor and piano setting of Stanley Kunitz’s poem using Ólafur Arnalds’s Loftið varð skyndilega kalt. | [Folder](Olafur%20Arnaulds/loftid-verdur-skyndilega-kalt/) · [Notes](Olafur%20Arnaulds/loftid-verdur-skyndilega-kalt/README.md) | [MusicXML](Olafur%20Arnaulds/loftid-verdur-skyndilega-kalt/The%20Layers%20-%20Tenor%20and%20Piano.musicxml) · [PDF](Olafur%20Arnaulds/loftid-verdur-skyndilega-kalt/The%20Layers%20-%20Tenor%20and%20Piano.pdf)                                                                                                                                 | `make the-layers`                                                                                                |
@@ -39,7 +39,7 @@ that the repository has a PDF or chord chart for the piece and no Make target.
 
 ## Setup and playback
 
-Run `make` from the project root to list the playback targets. The macOS playback runtime lives in the project’s ignored
+Run `make help` from the project root to list the playback targets. The macOS playback runtime lives in the project’s ignored
 `.midi-runtime/` directory. It includes the Python environment, FluidSynth, and the GeneralUser GS SoundFont. The
 playback commands use `.midi-runtime/python/bin/python` by default.
 
@@ -56,3 +56,19 @@ make hoppipolla-satb PLAY_FLAGS='--no-play --wav-out /tmp/hoppipolla.wav'
 ```
 
 Use `--midi-out` to keep a MIDI file. The output path must be new.
+
+### Browser WAV player
+
+Run `make` or `make play` from the project root to launch the Streamlit WAV player. The launch target uses
+[uv](https://docs.astral.sh/uv/) to install the app dependencies and the existing MIDI runtime to render WAVs.
+
+```sh
+make play
+```
+
+Open [the local player](http://127.0.0.1:8501). Pick a song, wait for **Ready**, and press **Start**. **Stop** returns to
+the beginning. **Tempo** is a percentage of the score’s original tempo and can change during playback. The blank
+**Score** canvas is reserved for the sheet music.
+
+The song list comes from `make list-scores`, so new score targets in `PLAY_TARGETS` appear automatically. Rendered WAVs
+are reused during the app session and stored in an ignored temporary folder.
