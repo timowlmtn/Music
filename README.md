@@ -66,9 +66,13 @@ Run `make` or `make play` from the project root to launch the Streamlit WAV play
 make play
 ```
 
-Open [the local player](http://127.0.0.1:8501). Pick a song, wait for **Ready**, and press **Start**. **Stop** returns to
-the beginning. **Tempo** is a percentage of the score’s original tempo and can change during playback. The
-**Score** panel highlights the sounding notes across the staves and scrolls to the current system as you play.
+Open [the local player](http://127.0.0.1:8501). Pick a song, wait for **Ready**, and press **Play** for a four-beat
+count-in. **Pause** holds your place and freezes the vertical score cursor. Press **Play** again to resume.
+The single arrows cue one measure away, and the double arrows cue eight in playback order. The score marks the
+destination and places the cursor on the last note that starts in the preceding measure. If that measure has no
+new note, the player gives up to a beat of lead-in. The first measure uses the four-count cue. **Stop** rewinds to
+the count-in. **Tempo** adjusts both the count-in and the music as a percentage of the original playback tempo.
+The **Score** panel highlights the sounding notes and follows the cursor once the music enters.
 
 The song list comes from `make list-scores`, so new score targets in `PLAY_TARGETS` appear automatically. Rendered WAVs
 are reused during the app session and stored in an ignored temporary folder.

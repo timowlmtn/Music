@@ -62,10 +62,14 @@ def write_score_manifest(score: Path, midi_path: Path, output: Path) -> None:
     visible = set()
     sounding = Counter()
     frames = []
+    measure_starts = []
+    last_attack = None
     for tick in sorted(written.keys() | playback.keys()):
         seconds += mido.tick2second(tick - previous_tick, midi.ticks_per_beat, tempo)
         previous_tick = tick
-        for message in playback.get(tick, ()):
+        messages = playback.get(tick, ())
+        previous_tempo = tempo
+        for message in messages:
             if message.type == "set_tempo":
                 tempo = message.tempo
             elif message.type == "note_on" and message.velocity:
@@ -75,11 +79,27 @@ def write_score_manifest(score: Path, midi_path: Path, output: Path) -> None:
         for event in written.get(tick, ()):
             if "measureOn" in event:
                 measure_id = measures[event["measureOn"]]
+                pickup = last_attack
+                if measure_starts and pickup is None:
+                    pickup = max(measure_starts[-1][0], seconds - previous_tempo / 1_000_000)
+                number = toolkit.getElementAttr(measure_id).get("n")
+                measure_starts.append([
+                    round(seconds, 6),
+                    measure_id,
+                    round(pickup, 6) if pickup is not None else None,
+                    number,
+                ])
+                last_attack = None
             visible.difference_update(event.get("off", ()))
             visible.update(event.get("on", ()))
+        if any(message.type == "note_on" and message.velocity for message in messages):
+            last_attack = seconds
 
         active = sorted({noteheads[note_id] for note_id in visible if sounding[pitches[note_id]] > 0})
         if not frames or (measure_id, active) != tuple(frames[-1][1:]):
             frames.append([round(seconds, 6), measure_id, active])
 
-    output.write_text(json.dumps({"pages": pages, "frames": frames}), encoding="utf-8")
+    output.write_text(
+        json.dumps({"pages": pages, "frames": frames, "measures": measure_starts}),
+        encoding="utf-8",
+    )

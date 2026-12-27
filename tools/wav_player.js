@@ -1,22 +1,33 @@
 export default function mountPlayer({ parentElement, data, setStateValue }) {
   const song = parentElement.querySelector("#song");
   const start = parentElement.querySelector("#start");
+  const pause = parentElement.querySelector("#pause");
   const stop = parentElement.querySelector("#stop");
+  const skipButtons = parentElement.querySelectorAll("[data-skip]");
   const tempo = parentElement.querySelector("#tempo");
   const rate = parentElement.querySelector("#rate");
   const time = parentElement.querySelector("#time");
   const status = parentElement.querySelector("#status");
   const audio = parentElement.querySelector("audio");
+  const cleanupKey = Symbol.for("music.wavPlayer.cleanup");
+  audio[cleanupKey]?.();
   const canvas = parentElement.querySelector("#score-canvas");
   const sheet = parentElement.querySelector("#score-pages");
+  const marker = parentElement.querySelector("#measure-marker");
+  const cursor = parentElement.querySelector("#score-cursor");
   const sheetStatus = parentElement.querySelector("#score-status");
   const events = new AbortController();
   const listener = { signal: events.signal };
   let frames = [];
+  let measures = [];
+  let cueIndex = -1;
   let frameIndex = -1;
   let activeNotes = [];
   let currentSystem;
+  let cursorMeasure;
+  let cursorAnchor;
   let animation;
+  let stopped = audio.paused && audio.currentTime === 0;
 
   song.replaceChildren(...data.scores.map(
     ({ target, label }) => new Option(label, target),
@@ -34,6 +45,7 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   }
 
   function stopAudio() {
+    stopped = true;
     audio.pause();
     if (audio.readyState > 0) audio.currentTime = 0;
     resetScore();
@@ -47,41 +59,132 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
 
   function resetScore() {
     clearHighlight();
+    clearMeasureCue();
     currentSystem = undefined;
+    cursorMeasure = undefined;
+    cursorAnchor = undefined;
+    cursor.hidden = true;
     canvas.scrollTop = 0;
+    canvas.scrollLeft = 0;
   }
 
-  function updateScore() {
-    if (audio.paused || audio.ended || !frames.length) return;
+  function clearMeasureCue() {
+    cueIndex = -1;
+    marker.hidden = true;
+    delete marker.dataset.measure;
+  }
+
+  function positionMeasureCue() {
+    if (cueIndex < 0) return;
+    const [, measureId] = measures[cueIndex];
+    const measure = parentElement.getElementById(measureId);
+    if (!measure) return;
+    const bounds = measure.getBoundingClientRect();
+    const origin = sheet.getBoundingClientRect();
+    marker.style.transform = `translate(${bounds.left - origin.left}px, ${bounds.top - origin.top}px)`;
+    marker.style.width = `${bounds.width}px`;
+    marker.style.height = `${bounds.height}px`;
+    marker.dataset.measure = measureId;
+    marker.hidden = false;
+  }
+
+  function waitingForCue() {
+    return cueIndex >= 0 && audio.currentTime - data.countInSeconds < measures[cueIndex][0];
+  }
+
+  function cuedMeasureNumber() {
+    return measures[cueIndex][3] ?? cueIndex + 1;
+  }
+
+  function indexAt(events, seconds) {
     let first = 0;
-    let last = frames.length;
+    let last = events.length;
     while (first < last) {
       const middle = Math.floor((first + last) / 2);
-      if (frames[middle][0] <= audio.currentTime) first = middle + 1;
+      if (events[middle][0] <= seconds + 0.00001) first = middle + 1;
       else last = middle;
     }
-    const nextFrame = first - 1;
-    if (nextFrame < 0 || nextFrame === frameIndex) return;
+    return first - 1;
+  }
+
+  function positionCursor(measure) {
+    const system = measure?.closest(".system");
+    if (!system) {
+      cursor.hidden = true;
+      return;
+    }
+    let latestHead;
+    let rightmost = -Infinity;
+    for (const note of activeNotes) {
+      if (note.closest(".measure") !== measure) continue;
+      const head = note.querySelector(".notehead");
+      if (!head) continue;
+      const x = head.getBoundingClientRect().left;
+      if (x > rightmost) {
+        latestHead = head;
+        rightmost = x;
+      }
+    }
+    if (latestHead || cursorMeasure !== measure) {
+      cursorAnchor = latestHead || measure;
+      cursorMeasure = measure;
+    }
+
+    const scoreBounds = sheet.getBoundingClientRect();
+    const systemBounds = system.getBoundingClientRect();
+    const anchor = cursorAnchor.getBoundingClientRect();
+    const x = anchor.left + (cursorAnchor === measure ? 5 : anchor.width / 2);
+    cursor.style.transform = `translate(${x - scoreBounds.left}px, ${systemBounds.top - scoreBounds.top}px)`;
+    cursor.style.height = `${systemBounds.height}px`;
+    cursor.hidden = false;
+
+    const view = canvas.getBoundingClientRect();
+    if (system !== currentSystem) {
+      currentSystem = system;
+      let top = systemBounds.top;
+      let bottom = systemBounds.bottom;
+      if (!marker.hidden) {
+        const cueBounds = marker.getBoundingClientRect();
+        const bothTop = Math.min(top, cueBounds.top);
+        const bothBottom = Math.max(bottom, cueBounds.bottom);
+        if (bothBottom - bothTop < view.height - 24) {
+          top = bothTop;
+          bottom = bothBottom;
+        }
+      }
+      if (top < view.top || bottom > view.bottom) {
+        canvas.scrollTop += top - view.top - 12;
+      }
+    }
+    if (x < view.left + 12 || x > view.right - 12) {
+      canvas.scrollLeft += x - view.left - 24;
+    }
+  }
+
+  function updateScore(force = false) {
+    const musicTime = audio.currentTime - data.countInSeconds;
+    if (cueIndex >= 0 && measures[cueIndex + 1]?.[0] <= musicTime) clearMeasureCue();
+    if (force) positionMeasureCue();
+    if (stopped || musicTime < 0 || !frames.length) return;
+    const nextFrame = indexAt(frames, musicTime);
+    if (nextFrame < 0 || (!force && nextFrame === frameIndex)) return;
 
     clearHighlight();
     frameIndex = nextFrame;
     const [, measure, noteIds] = frames[frameIndex];
     activeNotes = noteIds.map(id => parentElement.getElementById(id)).filter(Boolean);
     for (const note of activeNotes) note.classList.add("is-sounding");
-
-    const system = parentElement.getElementById(measure)?.closest(".system");
-    if (system && system !== currentSystem) {
-      currentSystem = system;
-      const view = canvas.getBoundingClientRect();
-      const bounds = system.getBoundingClientRect();
-      if (bounds.top < view.top || bounds.bottom > view.bottom) {
-        canvas.scrollTop += bounds.top - view.top - 12;
-      }
-    }
+    positionCursor(parentElement.getElementById(measure));
   }
 
   function animateScore() {
     if (audio.paused || audio.ended) return;
+    const count = audio.currentTime < data.countInSeconds
+      ? Math.floor(4 * audio.currentTime / data.countInSeconds) + 1
+      : null;
+    const message = count !== null ? `Count-in · ${count}`
+      : waitingForCue() ? `Pickup to measure ${cuedMeasureNumber()}` : "Playing";
+    if (status.textContent !== message) status.textContent = message;
     updateScore();
     animation = requestAnimationFrame(animateScore);
   }
@@ -102,7 +205,9 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
         return document.importNode(svg, true);
       }));
       frames = score.frames;
+      measures = score.measures;
       sheetStatus.textContent = "";
+      showControls();
       updateScore();
     } catch {
       if (!events.signal.aborted) sheetStatus.textContent = "The score could not be loaded.";
@@ -116,19 +221,46 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   }
 
   function showTime() {
-    time.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+    const elapsed = Math.max(0, audio.currentTime - data.countInSeconds);
+    const duration = audio.duration - data.countInSeconds;
+    time.textContent = `${formatTime(elapsed)} / ${formatTime(duration)}`;
   }
 
   function showControls() {
-    const loaded = Boolean(audio.getAttribute("src")) && !audio.error;
-    start.disabled = !loaded || audio.readyState === 0 || !audio.paused;
+    const loaded = Boolean(audio.getAttribute("src")) && audio.readyState > 0 && !audio.error;
+    start.disabled = !loaded || !audio.paused;
+    pause.disabled = !loaded || audio.paused;
     stop.disabled = !loaded || (audio.paused && audio.currentTime === 0);
+    for (const button of skipButtons) button.disabled = !loaded || !measures.length;
+  }
+
+  function skipMeasures(step) {
+    if (!measures.length) return;
+    const current = Math.max(0, indexAt(measures, audio.currentTime - data.countInSeconds));
+    const reference = waitingForCue() ? cueIndex : current;
+    cueIndex = Math.max(0, Math.min(measures.length - 1, reference + step));
+    stopped = false;
+    currentSystem = undefined;
+    cursorMeasure = undefined;
+    const [, , pickup] = measures[cueIndex];
+    if (pickup === null) {
+      clearHighlight();
+      cursor.hidden = true;
+      canvas.scrollTop = 0;
+      canvas.scrollLeft = 0;
+    }
+    audio.currentTime = pickup === null ? 0 : data.countInSeconds + pickup;
+    if (audio.paused) status.textContent = `Cue for measure ${cuedMeasureNumber()}`;
+    updateScore(true);
+    showTime();
+    showControls();
   }
 
   song.addEventListener("change", () => {
     stopAudio();
     audio.removeAttribute("src");
     audio.load();
+    measures = [];
     tempo.value = "100";
     showTempo();
     showControls();
@@ -142,11 +274,16 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   }, listener);
   start.addEventListener("click", async () => {
     try {
+      if (audio.ended) stopAudio();
       await audio.play();
     } catch {
       if (!song.disabled) status.textContent = "Playback could not start.";
     }
   }, listener);
+  pause.addEventListener("click", () => audio.pause(), listener);
+  for (const button of skipButtons) {
+    button.addEventListener("click", () => skipMeasures(Number(button.dataset.skip)), listener);
+  }
   stop.addEventListener("click", () => {
     stopAudio();
     status.textContent = "Stopped";
@@ -160,7 +297,7 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
     showTime();
   }, listener);
   audio.addEventListener("play", () => {
-    status.textContent = "Playing";
+    stopped = false;
     showControls();
     cancelAnimationFrame(animation);
     animateScore();
@@ -168,9 +305,13 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   audio.addEventListener("timeupdate", showTime, listener);
   audio.addEventListener("pause", () => {
     cancelAnimationFrame(animation);
-    clearHighlight();
+    if (!stopped && !audio.ended) {
+      status.textContent = waitingForCue() ? `Cue for measure ${cuedMeasureNumber()}` : "Paused";
+      updateScore(true);
+    }
     showControls();
   }, listener);
+  audio.addEventListener("seeked", () => updateScore(true), listener);
   audio.addEventListener("ended", () => {
     status.textContent = "Finished";
     clearHighlight();
@@ -192,10 +333,17 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   showControls();
   showTime();
   loadScore();
-  return () => {
+  const resize = new ResizeObserver(() => updateScore(true));
+  resize.observe(canvas);
+  function cleanup() {
+    if (audio[cleanupKey] !== cleanup) return;
+    delete audio[cleanupKey];
     events.abort();
+    resize.disconnect();
     cancelAnimationFrame(animation);
     clearHighlight();
     audio.pause();
-  };
+  }
+  audio[cleanupKey] = cleanup;
+  return cleanup;
 }

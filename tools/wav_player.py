@@ -2,11 +2,15 @@
 
 from dataclasses import dataclass
 from hashlib import sha256
+from math import sin, tau
 from pathlib import Path
 import shlex
+from struct import pack
 import subprocess
 from tempfile import TemporaryDirectory
+import wave
 
+import mido
 import streamlit as st
 
 from score_follow import write_score_manifest
@@ -15,6 +19,7 @@ from score_follow import write_score_manifest
 TOOLS = Path(__file__).resolve().parent
 PROJECT = TOOLS.parent
 PLAYER_KEY = "wav_player"
+COUNT_IN_BEATS = 4
 
 
 @dataclass(frozen=True)
@@ -48,9 +53,42 @@ def audio_cache() -> TemporaryDirectory:
     return TemporaryDirectory(prefix="wav-player-", dir=static)
 
 
-def render_wav(score: Score) -> Path:
+def opening_beat_seconds(midi: Path) -> float:
+    tempo = 500_000  # Default MIDI tempo until the first set_tempo event.
+    for message in mido.MidiFile(midi).merged_track:
+        if message.time:
+            break
+        if message.type == "set_tempo":
+            tempo = message.tempo
+    return tempo / 1_000_000
+
+
+def add_count_in(source: Path, destination: Path, beat_seconds: float) -> None:
+    with wave.open(str(source), "rb") as audio, wave.open(str(destination), "wb") as output:
+        if audio.getsampwidth() != 2:
+            raise ValueError("The count-in requires a 16-bit PCM WAV.")
+        output.setparams(audio.getparams())
+        sample_rate = audio.getframerate()
+        channels = audio.getnchannels()
+        beat_frames = round(beat_seconds * sample_rate)
+        click_frames = min(beat_frames, round(0.035 * sample_rate))
+
+        for beat in range(COUNT_IN_BEATS):
+            frequency = 1_440 if beat == 0 else 1_080
+            click = b"".join(
+                pack("<h", int(9_000 * sin(tau * frequency * frame / sample_rate)
+                               * (1 - frame / click_frames) ** 3)) * channels
+                for frame in range(click_frames)
+            )
+            output.writeframesraw(click + bytes(2 * channels * (beat_frames - click_frames)))
+
+        while block := audio.readframes(32_768):
+            output.writeframesraw(block)
+
+
+def render_wav(score: Score) -> tuple[Path, float]:
     digest = sha256()
-    for source in (PROJECT / score.path, PROJECT / "Makefile", TOOLS / "play_midi.py"):
+    for source in (PROJECT / score.path, PROJECT / "Makefile", TOOLS / "play_midi.py", Path(__file__)):
         digest.update(source.read_bytes())
 
     cache = Path(audio_cache().name)
@@ -64,13 +102,19 @@ def render_wav(score: Score) -> Path:
                 ("--no-play", "--wav-out", str(output), "--midi-out", str(midi_output))
             ).replace("$", "$$")
             run_make(score.target, f"PLAY_FLAGS={flags}")
+            counted = output.with_name("counted.wav")
+            add_count_in(output, counted, opening_beat_seconds(midi_output))
             midi_output.replace(midi)
-            output.replace(wav)
-    return wav
+            counted.replace(wav)
+    with wave.open(str(wav), "rb") as audio:
+        sample_rate = audio.getframerate()
+    beat_frames = round(opening_beat_seconds(midi) * sample_rate)
+    return wav, COUNT_IN_BEATS * beat_frames / sample_rate
 
 
 def render_sheet(score: Score, wav: Path) -> Path:
-    manifest = wav.with_suffix(".json")
+    revision = sha256((TOOLS / "score_follow.py").read_bytes()).hexdigest()[:10]
+    manifest = wav.with_name(f"{wav.stem}-{revision}.json")
     if not manifest.is_file():
         with TemporaryDirectory(dir=wav.parent) as render_dir:
             output = Path(render_dir) / manifest.name
@@ -103,10 +147,11 @@ def main() -> None:
     target = getattr(previous, "target", None)
     score = scores.get(target, next(iter(scores.values())))
     source, error_message, sheet_source, sheet_error = "", "", "", ""
+    count_in_seconds = 0.0
     try:
-        wav = render_wav(score)
+        wav, count_in_seconds = render_wav(score)
         source = static_url(wav)
-    except (OSError, RuntimeError) as error:
+    except (OSError, RuntimeError, ValueError, wave.Error) as error:
         error_message = f"Could not render the WAV. {error}"
     else:
         try:
@@ -128,6 +173,7 @@ def main() -> None:
             "target": score.target,
             "scorePath": score.path,
             "source": source,
+            "countInSeconds": count_in_seconds,
             "error": error_message,
             "sheetSource": sheet_source,
             "sheetError": sheet_error,
@@ -141,9 +187,28 @@ PLAYER_HTML = """
   <label for="song">Song</label>
   <select id="song"></select>
   <div class="controls">
-    <div class="transport">
-      <button id="start" type="button" disabled>Start</button>
-      <button id="stop" type="button" disabled>Stop</button>
+    <div class="transport" role="group" aria-label="Playback controls">
+      <button type="button" data-skip="-8" aria-label="Rewind 8 measures" title="Rewind 8 measures" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 6-6 6 6 6m5-12-6 6 6 6"/></svg>
+      </button>
+      <button type="button" data-skip="-1" aria-label="Rewind 1 measure" title="Rewind 1 measure" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <button id="start" type="button" aria-label="Play" title="Play" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5v14l12-7z"/></svg>
+      </button>
+      <button id="pause" type="button" aria-label="Pause" title="Pause" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+      </button>
+      <button type="button" data-skip="1" aria-label="Forward 1 measure" title="Forward 1 measure" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <button type="button" data-skip="8" aria-label="Forward 8 measures" title="Forward 8 measures" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 6 6-6 6m5-12 6 6-6 6"/></svg>
+      </button>
+      <button id="stop" type="button" aria-label="Stop" title="Stop and rewind" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M6 6h12v12H6z"/></svg>
+      </button>
     </div>
     <div class="tempo">
       <div class="tempo-heading">
@@ -164,7 +229,11 @@ PLAYER_HTML = """
   <h2 id="score-heading">Score</h2>
   <div id="score-canvas" role="region" aria-label="Score display" tabindex="0">
     <p id="score-status" role="status"></p>
-    <div id="score-pages"></div>
+    <div class="score-content">
+      <div id="score-pages"></div>
+      <div id="measure-marker" aria-hidden="true" hidden></div>
+      <div id="score-cursor" aria-hidden="true" hidden></div>
+    </div>
   </div>
 </section>
 """
@@ -193,12 +262,16 @@ select, button {
   background: var(--st-background-color);
 }
 select { display: block; margin-top: .35rem; width: 100%; }
-button { min-width: 4.5rem; cursor: pointer; }
+button { cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
 #start { background: var(--st-primary-color); color: #fff; border-color: transparent; }
 .controls, .readout, .tempo-heading, .transport { display: flex; align-items: center; }
 .controls { gap: 1.5rem; margin-top: 1rem; }
-.transport { gap: .45rem; }
+.transport { gap: .3rem; flex-wrap: wrap; }
+.transport button { display: grid; place-items: center; width: 2.35rem; height: 2.5rem; padding: 0; }
+.transport svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor;
+                 stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.transport svg .solid { fill: currentColor; stroke: none; }
 .tempo { flex: 1; min-width: 6rem; }
 .tempo-heading, .readout { justify-content: space-between; gap: 1rem; }
 #tempo { display: block; width: 100%; margin: .4rem 0 0; accent-color: var(--st-primary-color); }
@@ -214,6 +287,27 @@ h2 { font-size: 1.25rem; margin: 0 0 .55rem; }
 }
 #score-status { margin: 1rem; }
 #score-status:empty { display: none; }
+.score-content { position: relative; min-width: 35rem; }
+#measure-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  border: 1px solid #a76a0a;
+  border-radius: .25rem;
+  background: #ffc65a26;
+  pointer-events: none;
+}
+#score-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: #b52a46;
+  opacity: .8;
+  pointer-events: none;
+}
 #score-pages > svg {
   display: block;
   width: 100%;
@@ -224,7 +318,7 @@ h2 { font-size: 1.25rem; margin: 0 0 .55rem; }
 #score-pages > svg + svg { margin-top: .6rem; }
 #score-pages .is-sounding .notehead { fill: #b52a46; stroke: #b52a46; stroke-width: 22; }
 #score-pages .is-sounding .stem { stroke: #b52a46; }
-@media (max-width: 420px) {
+@media (max-width: 600px) {
   .controls { align-items: stretch; flex-direction: column; gap: .8rem; }
 }
 """
