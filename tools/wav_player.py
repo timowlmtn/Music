@@ -128,7 +128,7 @@ def static_url(asset: Path) -> str:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Music Player")
+    st.set_page_config(page_title="Music Player", layout="wide")
     st.title("Music Player")
     if not st.get_option("server.enableStaticServing"):
         st.error("Start Streamlit with `--server.enableStaticServing true` to serve the WAV files.")
@@ -183,9 +183,12 @@ def main() -> None:
 
 
 PLAYER_HTML = """
+<div class="player-view">
 <section class="player" aria-label="WAV player">
-  <label for="song">Song</label>
-  <select id="song"></select>
+  <div class="song-picker">
+    <label for="song">Song</label>
+    <select id="song"></select>
+  </div>
   <div class="controls">
     <div class="transport" role="group" aria-label="Playback controls">
       <button type="button" data-skip="-8" aria-label="Rewind 8 measures" title="Rewind 8 measures" disabled>
@@ -226,7 +229,10 @@ PLAYER_HTML = """
   <audio preload="metadata"></audio>
 </section>
 <section class="sheet" aria-labelledby="score-heading">
-  <h2 id="score-heading">Score</h2>
+  <div class="sheet-heading">
+    <h2 id="score-heading">Score</h2>
+    <button id="fullscreen" type="button" aria-controls="score-canvas">Full screen</button>
+  </div>
   <div id="score-canvas" role="region" aria-label="Score display" tabindex="0">
     <p id="score-status" role="status"></p>
     <div class="score-content">
@@ -236,6 +242,7 @@ PLAYER_HTML = """
     </div>
   </div>
 </section>
+</div>
 """
 
 PLAYER_CSS = """
@@ -277,17 +284,49 @@ button:disabled { opacity: .45; cursor: default; }
 #tempo { display: block; width: 100%; margin: .4rem 0 0; accent-color: var(--st-primary-color); }
 .readout { margin-top: .9rem; font-size: .85rem; align-items: baseline; }
 #time, #rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sheet { margin-top: 1.25rem; }
-h2 { font-size: 1.25rem; margin: 0 0 .55rem; }
+.sheet { margin-top: 1rem; }
+.sheet-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .5rem;
+}
+h2 { font-size: 1.25rem; margin: 0; }
 #score-canvas {
   box-sizing: border-box;
-  height: clamp(20rem, 51vh, 38rem);
+  height: max(22rem, calc(100dvh - 23rem));
   overflow: auto;
   background: var(--st-secondary-background-color);
 }
+.player-view:is(:fullscreen, .is-expanded) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: .5rem;
+  background: var(--st-background-color);
+}
+.player-view.is-expanded { position: fixed; inset: 0; z-index: 100000; }
+.player-view:is(:fullscreen, .is-expanded) .player { padding: .5rem .75rem; }
+.player-view:is(:fullscreen, .is-expanded) .song-picker { display: none; }
+.player-view:is(:fullscreen, .is-expanded) .controls { margin-top: 0; }
+.player-view:is(:fullscreen, .is-expanded) .readout { margin-top: .35rem; }
+.player-view:is(:fullscreen, .is-expanded) .sheet {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: .5rem;
+}
+.player-view:is(:fullscreen, .is-expanded) #score-canvas {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overscroll-behavior: contain;
+}
 #score-status { margin: 1rem; }
 #score-status:empty { display: none; }
-.score-content { position: relative; min-width: 35rem; }
+.score-content { position: relative; min-width: 35rem; max-width: 75rem; margin-inline: auto; }
 #measure-marker {
   position: absolute;
   top: 0;

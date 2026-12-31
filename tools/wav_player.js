@@ -11,6 +11,8 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   const audio = parentElement.querySelector("audio");
   const cleanupKey = Symbol.for("music.wavPlayer.cleanup");
   audio[cleanupKey]?.();
+  const playerView = parentElement.querySelector(".player-view");
+  const fullscreen = parentElement.querySelector("#fullscreen");
   const canvas = parentElement.querySelector("#score-canvas");
   const sheet = parentElement.querySelector("#score-pages");
   const marker = parentElement.querySelector("#measure-marker");
@@ -36,6 +38,36 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   song.disabled = false;
   canvas.dataset.score = data.scorePath;
   audio.preservesPitch = true;
+
+  function showFullscreenControl() {
+    const expanded = parentElement.fullscreenElement === playerView || playerView.classList.contains("is-expanded");
+    fullscreen.textContent = expanded ? "Exit full screen" : "Full screen";
+  }
+
+  fullscreen.addEventListener("click", async () => {
+    if (parentElement.fullscreenElement === playerView) {
+      await document.exitFullscreen();
+    } else if (playerView.classList.contains("is-expanded")) {
+      playerView.classList.remove("is-expanded");
+    } else if (document.fullscreenEnabled && playerView.requestFullscreen) {
+      try {
+        await playerView.requestFullscreen();
+      } catch {
+        if (!events.signal.aborted) playerView.classList.add("is-expanded");
+      }
+    } else {
+      playerView.classList.add("is-expanded");
+    }
+    showFullscreenControl();
+  }, listener);
+  document.addEventListener("fullscreenchange", showFullscreenControl, listener);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !playerView.classList.contains("is-expanded")) return;
+    playerView.classList.remove("is-expanded");
+    showFullscreenControl();
+    fullscreen.focus({ preventScroll: true });
+  }, listener);
+  showFullscreenControl();
 
   function showTempo() {
     const percent = Number(tempo.value);
@@ -333,7 +365,10 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   showControls();
   showTime();
   loadScore();
-  const resize = new ResizeObserver(() => updateScore(true));
+  const resize = new ResizeObserver(() => {
+    currentSystem = undefined;
+    updateScore(true);
+  });
   resize.observe(canvas);
   function cleanup() {
     if (audio[cleanupKey] !== cleanup) return;
