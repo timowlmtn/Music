@@ -72,7 +72,8 @@ The single arrows cue one measure away, and the double arrows cue eight in playb
 destination and places the cursor on the last note that starts in the preceding measure. If that measure has no
 new note, the player gives up to a beat of lead-in. The first measure uses the four-count cue. **Stop** rewinds to
 the count-in. **Tempo** adjusts both the count-in and the music as a percentage of the original playback tempo.
-The **Score** panel highlights the sounding notes and follows the cursor once the music enters.
+The **Score** panel highlights the sounding notes and follows the cursor once the music enters. Choose **Full screen**
+to expand the score and keep the playback controls visible. Press **Esc** or choose **Exit full screen** to return.
 
 The song list comes from `make list-scores`, so new score targets in `PLAY_TARGETS` appear automatically. Rendered WAVs
 are reused during the app session and stored in an ignored temporary folder.
