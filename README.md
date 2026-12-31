@@ -39,9 +39,10 @@ that the repository has a PDF or chord chart for the piece and no Make target.
 
 ## Setup and playback
 
-Run `make help` from the project root to list the playback targets. The macOS playback runtime lives in the project’s ignored
-`.midi-runtime/` directory. It includes the Python environment, FluidSynth, and the GeneralUser GS SoundFont. The
-playback commands use `.midi-runtime/python/bin/python` by default.
+On macOS, install [uv](https://docs.astral.sh/uv/) and [Homebrew](https://brew.sh/), then run `make install` from the
+project root. This sets up the Python environment, FluidSynth, and the GeneralUser GS SoundFont in the project’s
+ignored `.midi-runtime/` directory. Run it again to restore missing dependencies. Run `make help` to list the playback
+targets.
 
 The [MIDI Playback skill](.agents/skills/midi-playback/SKILL.md) documents the workspace's player and runtime. The
 Makefile invokes [tools/play_midi.py](tools/play_midi.py) with `.midi-runtime/python/bin/python`. The player reads

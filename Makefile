@@ -1,6 +1,12 @@
 .DEFAULT_GOAL := play
 
-PYTHON ?= .midi-runtime/python/bin/python
+MIDI_RUNTIME := .midi-runtime
+MIDI_PYTHON := $(MIDI_RUNTIME)/python/bin/python
+FLUIDSYNTH := $(MIDI_RUNTIME)/synth/bin/fluidsynth
+SOUNDFONT := $(MIDI_RUNTIME)/soundfonts/GeneralUser-GS.sf2
+SOUNDFONT_URL := https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/main/GeneralUser-GS.sf2
+
+PYTHON ?= $(MIDI_PYTHON)
 UV ?= uv
 PLAYER := tools/play_midi.py
 PLAY_FLAGS ?=
@@ -24,11 +30,36 @@ the-layers_LABEL := The Layers
 
 shell_quote = '$(subst ','"'"',$(1))'
 
-.PHONY: help list-scores play hoppipolla $(PLAY_TARGETS)
+.PHONY: help install list-scores play hoppipolla $(PLAY_TARGETS)
 
 help:
+	@printf '%s\n' 'make install                         Set up the macOS playback runtime'
 	@printf '%s\n' 'make (or make play)                  Browser WAV player'
 	@$(foreach target,$(PLAY_TARGETS),printf '%-36s %s\n' $(call shell_quote,make $(target)) $(call shell_quote,$($(target)_LABEL));)
+
+install:
+	@test -x "$(MIDI_PYTHON)" || "$(UV)" venv --python 3.13 "$(MIDI_RUNTIME)/python"
+	"$(UV)" pip install --python "$(MIDI_PYTHON)" music21 mido
+	@set -e; \
+	if [ ! -x "$(FLUIDSYNTH)" ]; then \
+		if ! synth=$$(command -v fluidsynth); then \
+			brew install fluid-synth; \
+			prefix=$$(brew --prefix fluid-synth); \
+			synth="$$prefix/bin/fluidsynth"; \
+		fi; \
+		test -x "$$synth"; \
+		mkdir -p "$(dir $(FLUIDSYNTH))"; \
+		ln -sfn "$$synth" "$(FLUIDSYNTH)"; \
+	fi
+	@set -e; \
+	if [ ! -s "$(SOUNDFONT)" ]; then \
+		mkdir -p "$(dir $(SOUNDFONT))"; \
+		font=$$(mktemp "$(SOUNDFONT).XXXXXX"); \
+		trap 'rm -f "$$font"' 0; \
+		curl --fail --location --output "$$font" "$(SOUNDFONT_URL)"; \
+		test -s "$$font"; \
+		mv -f "$$font" "$(SOUNDFONT)"; \
+	fi
 
 list-scores:
 	@$(foreach target,$(PLAY_TARGETS),printf '%s\t%s\t%s\n' $(call shell_quote,$(target)) $(call shell_quote,$($(target)_LABEL)) $(call shell_quote,$($(target)_SCORE));)
