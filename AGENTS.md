@@ -23,3 +23,7 @@ continuing earlier work.
 Use the [MIDI Playback skill](.agents/skills/midi-playback/SKILL.md) to play scores, MIDI files, or individual notes and
 chords. Run `.midi-runtime/python/bin/python tools/play_midi.py "<score or MIDI path>"` from the project root. Use the
 latest MusicXML when auditioning a score after edits.
+
+Keep drum backing as a separate percussion part in the through-written playback MusicXML. Identify it with the
+`drum-backing-part` miscellaneous field. Omit the backing part from print PDFs and expose it in the browser player
+through the optional **Include drums** checkbox.

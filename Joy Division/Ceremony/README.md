@@ -55,15 +55,21 @@ Guardian*](https://www.theguardian.com/music/2011/jun/14/joy-division-ian-curtis
    guitar-derived line.
 4. In the lighter piano revision, short rests and a mix of quarters and eighths replace long strings of repeated
    bass attacks. The opening bass figure, bass pitch changes, and ties keep their original timing. The walk-ups in
-   the bass solo and outro stay intact, with a light tenuto where the bass arrives on G.
+   the bass solo and outro stay intact, with a light tenuto where the bass arrives on G. The tied left-hand A in
+   measures 1 and 2 is now A2.
 
 The saved [four-string bass tab](%281%29%20OFFICIAL%20CEREMONY%20CHORDS%20%26%20TABS%20by%20Joy%20Division%20%40%20Ultimate-Guitar.Com.pdf)
-is the last Ultimate Guitar export.
+is the source for the piano’s left hand. The [Joy Division drum chart](OFFICIAL%20CEREMONY%20CHORDS%20%26%20TABS%20by%20Joy%20Division%20%40%20Ultimate-Guitar.Com.pdf)
+supplies the separate drum-set part. Its 143 measures match the through-written voice-and-piano score at 142 BPM.
+The import uses General MIDI sounds for bass drum, snare, two toms, closed and open hi-hat, and crash cymbal.
 
 ## Scores and playback
 
 - [Three-page print score](Ceremony%20-%20Voice%20and%20Piano.pdf) · [Editable compact MusicXML](Ceremony%20-%20Voice%20and%20Piano%20-%20Compact.musicxml)
-- [Through-written MusicXML](Ceremony%20-%20Voice%20and%20Piano.musicxml) for `make ceremony` playback
+- [Through-written MusicXML with drum backing](Ceremony%20-%20Voice%20and%20Piano.musicxml) for `make ceremony` playback
+
+In the browser player, choose **Ceremony** and check **Include drums** to hear the drum backing. The default
+mix is voice and piano. To audition the full mix from the command line, run `make ceremony PLAY_FLAGS='--with-drums'`.
 
 The compact score uses repeat signs and alternate endings for the second interlude and the bass solo. After the
 second interlude’s second ending, D.S. al Coda sends you back to the chorus sign on page 2. Sing the four bars

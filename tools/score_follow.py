@@ -8,6 +8,8 @@ from pathlib import Path
 import mido
 import verovio
 
+from drum_backing import DrumBacking
+
 
 def write_score_manifest(score: Path, midi_path: Path, output: Path) -> None:
     toolkit = verovio.toolkit()
@@ -23,9 +25,12 @@ def write_score_manifest(score: Path, midi_path: Path, output: Path) -> None:
             "adjustPageHeight": True,
             "header": "none",
             "footer": "none",
+            "mnumInterval": 1,
         }
     )
-    if not toolkit.loadFile(str(score)) or not toolkit.getPageCount():
+    backing = DrumBacking.read(score)
+    loaded = toolkit.loadData(backing.notation_xml()) if backing else toolkit.loadFile(str(score))
+    if not loaded or not toolkit.getPageCount():
         raise ValueError("No notation pages could be engraved.")
 
     pages = [toolkit.renderToSVG(i) for i in range(1, toolkit.getPageCount() + 1)]

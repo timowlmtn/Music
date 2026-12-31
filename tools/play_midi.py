@@ -9,6 +9,8 @@ from tempfile import TemporaryDirectory
 import mido
 from music21 import chord, converter, harmony, instrument, note, stream, tempo
 
+from drum_backing import DrumBacking
+
 
 PROJECT = Path(__file__).resolve().parents[1]
 RUNTIME = PROJECT / ".midi-runtime"
@@ -23,6 +25,7 @@ def main():
     parser.add_argument("--midi-out", type=Path, help="Keep a MIDI copy at this path")
     parser.add_argument("--wav-out", type=Path, help="Keep the synthesized audio at this path")
     parser.add_argument("--no-play", action="store_true", help="Export without playing through the speakers")
+    parser.add_argument("--with-drums", action="store_true", help="Mix in the score's optional drum backing")
     args = parser.parse_args()
 
     if (args.source is None) == (args.notes is None):
@@ -46,6 +49,7 @@ def main():
 
     with TemporaryDirectory(prefix="music-midi-") as folder:
         midi = Path(folder) / "playback.mid"
+        backing = None
         if args.notes:
             score = stream.Stream([tempo.MetronomeMark(number=100), instrument.Piano()])
             for token in args.notes:
@@ -56,7 +60,11 @@ def main():
         elif args.source.suffix.lower() in {".mid", ".midi"}:
             midi = args.source.resolve()
         elif args.source.suffix.lower() in {".musicxml", ".xml", ".mxl"}:
-            score = converter.parse(str(args.source), forceSource=True)
+            backing = DrumBacking.read(args.source)
+            score = (
+                converter.parseData(backing.notation_xml(), format="musicxml")
+                if backing else converter.parse(str(args.source), forceSource=True)
+            )
             # Chord annotations sit above the score. The written piano part supplies the voicing.
             for symbol in list(score.recurse().getElementsByClass(harmony.ChordSymbol)):
                 symbol.activeSite.remove(symbol)
@@ -67,6 +75,11 @@ def main():
             parser.error("supported score formats are .mid, .midi, .musicxml, .xml, and .mxl")
 
         midi_file = mido.MidiFile(midi)
+        if args.with_drums:
+            if backing is None:
+                parser.error("this score has no optional drum backing")
+            backing.add_to_midi(midi_file)
+            midi_file.save(midi)
         if not any(message.type == "note_on" and message.velocity for track in midi_file.tracks for message in track):
             parser.error("the MIDI contains no playable notes")
 

@@ -13,6 +13,7 @@ import wave
 import mido
 import streamlit as st
 
+from drum_backing import DrumBacking
 from score_follow import write_score_manifest
 
 
@@ -86,13 +87,17 @@ def add_count_in(source: Path, destination: Path, beat_seconds: float) -> None:
             output.writeframesraw(block)
 
 
-def render_wav(score: Score) -> tuple[Path, float]:
+def render_wav(score: Score, *, with_drums: bool = False) -> tuple[Path, float]:
     digest = sha256()
-    for source in (PROJECT / score.path, PROJECT / "Makefile", TOOLS / "play_midi.py", Path(__file__)):
+    for source in (
+        PROJECT / score.path, PROJECT / "Makefile", TOOLS / "play_midi.py",
+        TOOLS / "drum_backing.py", Path(__file__),
+    ):
         digest.update(source.read_bytes())
 
     cache = Path(audio_cache().name)
-    wav = cache / f"{score.target}-{digest.hexdigest()[:20]}.wav"
+    variant = "-with-drums" if with_drums else ""
+    wav = cache / f"{score.target}-{digest.hexdigest()[:20]}{variant}.wav"
     midi = wav.with_suffix(".mid")
     if not wav.is_file() or not midi.is_file():
         with TemporaryDirectory(dir=cache) as render_dir:
@@ -101,6 +106,8 @@ def render_wav(score: Score) -> tuple[Path, float]:
             flags = shlex.join(
                 ("--no-play", "--wav-out", str(output), "--midi-out", str(midi_output))
             ).replace("$", "$$")
+            if with_drums:
+                flags += " --with-drums"
             run_make(score.target, f"PLAY_FLAGS={flags}")
             counted = output.with_name("counted.wav")
             add_count_in(output, counted, opening_beat_seconds(midi_output))
@@ -147,6 +154,7 @@ def main() -> None:
     target = getattr(previous, "target", None)
     score = scores.get(target, next(iter(scores.values())))
     source, error_message, sheet_source, sheet_error = "", "", "", ""
+    drum_source, drum_error = "", ""
     count_in_seconds = 0.0
     try:
         wav, count_in_seconds = render_wav(score)
@@ -158,6 +166,12 @@ def main() -> None:
             sheet_source = static_url(render_sheet(score, wav))
         except (OSError, RuntimeError, ValueError) as error:
             sheet_error = f"Could not render the score. {error}"
+        try:
+            if DrumBacking.read(PROJECT / score.path):
+                drum_wav, _ = render_wav(score, with_drums=True)
+                drum_source = static_url(drum_wav)
+        except (OSError, RuntimeError, ValueError, wave.Error) as error:
+            drum_error = f"Could not render the drum backing. {error}"
 
     player = st.components.v2.component(
         "music-wav-player",
@@ -173,6 +187,8 @@ def main() -> None:
             "target": score.target,
             "scorePath": score.path,
             "source": source,
+            "drumSource": drum_source,
+            "drumError": drum_error,
             "countInSeconds": count_in_seconds,
             "error": error_message,
             "sheetSource": sheet_source,
@@ -221,7 +237,9 @@ PLAYER_HTML = """
       <input id="tempo" type="range" min="50" max="150" value="100" step="5"
              aria-valuetext="100 percent of the original tempo">
     </div>
+    <label id="drum-option" hidden><input id="drums" type="checkbox"> Include drums</label>
   </div>
+  <span id="drum-status" role="status" hidden></span>
   <div class="readout">
     <span id="status" role="status"></span>
     <span id="time" aria-label="Elapsed and total time">0:00 / —</span>
@@ -282,6 +300,8 @@ button:disabled { opacity: .45; cursor: default; }
 .tempo { flex: 1; min-width: 6rem; }
 .tempo-heading, .readout { justify-content: space-between; gap: 1rem; }
 #tempo { display: block; width: 100%; margin: .4rem 0 0; accent-color: var(--st-primary-color); }
+#drum-option { white-space: nowrap; }
+#drums { accent-color: var(--st-primary-color); vertical-align: middle; }
 .readout { margin-top: .9rem; font-size: .85rem; align-items: baseline; }
 #time, #rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sheet { margin-top: 1rem; }
@@ -355,6 +375,7 @@ h2 { font-size: 1.25rem; margin: 0; }
   background: #fff;
 }
 #score-pages > svg + svg { margin-top: .6rem; }
+#score-pages .system > .measure ~ .measure .mNum { display: none; }
 #score-pages .is-sounding .notehead { fill: #b52a46; stroke: #b52a46; stroke-width: 22; }
 #score-pages .is-sounding .stem { stroke: #b52a46; }
 @media (max-width: 600px) {

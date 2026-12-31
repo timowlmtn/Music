@@ -5,6 +5,9 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   const stop = parentElement.querySelector("#stop");
   const skipButtons = parentElement.querySelectorAll("[data-skip]");
   const tempo = parentElement.querySelector("#tempo");
+  const drums = parentElement.querySelector("#drums");
+  const drumOption = parentElement.querySelector("#drum-option");
+  const drumStatus = parentElement.querySelector("#drum-status");
   const rate = parentElement.querySelector("#rate");
   const time = parentElement.querySelector("#time");
   const status = parentElement.querySelector("#status");
@@ -29,6 +32,7 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   let cursorMeasure;
   let cursorAnchor;
   let animation;
+  let audioSwap;
   let stopped = audio.paused && audio.currentTime === 0;
 
   song.replaceChildren(...data.scores.map(
@@ -38,6 +42,10 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   song.disabled = false;
   canvas.dataset.score = data.scorePath;
   audio.preservesPitch = true;
+  drumOption.hidden = !data.drumSource;
+  drumStatus.textContent = data.drumError;
+  drumStatus.hidden = !data.drumError;
+  drums.checked = Boolean(data.drumSource) && audio.getAttribute("src") === data.drumSource;
 
   function showFullscreenControl() {
     const expanded = parentElement.fullscreenElement === playerView || playerView.classList.contains("is-expanded");
@@ -253,16 +261,18 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   }
 
   function showTime() {
+    if (audioSwap) return;
     const elapsed = Math.max(0, audio.currentTime - data.countInSeconds);
     const duration = audio.duration - data.countInSeconds;
     time.textContent = `${formatTime(elapsed)} / ${formatTime(duration)}`;
   }
 
   function showControls() {
-    const loaded = Boolean(audio.getAttribute("src")) && audio.readyState > 0 && !audio.error;
+    const loaded = !audioSwap && Boolean(audio.getAttribute("src")) && audio.readyState > 0 && !audio.error;
     start.disabled = !loaded || !audio.paused;
     pause.disabled = !loaded || audio.paused;
     stop.disabled = !loaded || (audio.paused && audio.currentTime === 0);
+    drums.disabled = !data.drumSource || Boolean(audioSwap) || song.disabled;
     for (const button of skipButtons) button.disabled = !loaded || !measures.length;
   }
 
@@ -289,20 +299,29 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   }
 
   song.addEventListener("change", () => {
+    audioSwap = undefined;
     stopAudio();
     audio.removeAttribute("src");
     audio.load();
     measures = [];
     tempo.value = "100";
     showTempo();
+    song.disabled = true;
     showControls();
     showTime();
-    song.disabled = true;
     status.textContent = "Preparing WAV…";
     frames = [];
     sheet.replaceChildren();
     sheetStatus.textContent = "Preparing score…";
     setStateValue("target", song.value);
+  }, listener);
+  drums.addEventListener("change", () => {
+    audioSwap = { position: audio.currentTime, resume: !audio.paused && !audio.ended };
+    audio.pause();
+    audio.setAttribute("src", drums.checked ? data.drumSource : data.source);
+    audio.load();
+    status.textContent = "Loading WAV…";
+    showControls();
   }, listener);
   start.addEventListener("click", async () => {
     try {
@@ -324,9 +343,18 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   }, listener);
   tempo.addEventListener("input", showTempo, listener);
   audio.addEventListener("loadedmetadata", () => {
-    status.textContent = "Ready";
+    const previous = audioSwap;
+    audioSwap = undefined;
+    if (previous) audio.currentTime = Math.min(previous.position, audio.duration);
+    showTempo();
+    status.textContent = previous && !stopped ? "Paused" : "Ready";
     showControls();
     showTime();
+    if (previous?.resume) {
+      audio.play().catch(() => {
+        if (!events.signal.aborted && !song.disabled) status.textContent = "Press Play to resume.";
+      });
+    }
   }, listener);
   audio.addEventListener("play", () => {
     stopped = false;
@@ -337,26 +365,30 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
   audio.addEventListener("timeupdate", showTime, listener);
   audio.addEventListener("pause", () => {
     cancelAnimationFrame(animation);
-    if (!stopped && !audio.ended) {
+    if (!audioSwap && !stopped && !audio.ended) {
       status.textContent = waitingForCue() ? `Cue for measure ${cuedMeasureNumber()}` : "Paused";
       updateScore(true);
     }
     showControls();
   }, listener);
-  audio.addEventListener("seeked", () => updateScore(true), listener);
+  audio.addEventListener("seeked", () => {
+    if (!audioSwap) updateScore(true);
+  }, listener);
   audio.addEventListener("ended", () => {
     status.textContent = "Finished";
     clearHighlight();
     showControls();
   }, listener);
   audio.addEventListener("error", () => {
+    audioSwap = undefined;
     if (audio.getAttribute("src")) status.textContent = "The WAV could not be loaded.";
     showControls();
   }, listener);
 
-  if (audio.getAttribute("src") !== (data.source || null)) {
+  const source = drums.checked ? data.drumSource : data.source;
+  if (audio.getAttribute("src") !== (source || null)) {
     stopAudio();
-    if (data.source) audio.setAttribute("src", data.source);
+    if (source) audio.setAttribute("src", source);
     else audio.removeAttribute("src");
     audio.load();
   }

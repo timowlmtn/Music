@@ -3326,7 +3326,7 @@
       <note dynamics="65">
         <pitch>
           <step>A</step>
-          <octave>1</octave>
+          <octave>2</octave>
         </pitch>
         <duration>1</duration>
         <tie type="start" />
@@ -3375,7 +3375,7 @@
       <note dynamics="65">
         <pitch>
           <step>A</step>
-          <octave>1</octave>
+          <octave>2</octave>
         </pitch>
         <duration>1</duration>
         <tie type="stop" />
