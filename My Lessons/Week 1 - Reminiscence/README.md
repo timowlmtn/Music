@@ -2,7 +2,7 @@
 
 **January 1–7, 2027** · Ólafur Arnalds, *The Chopin Project*. The piano part credits Chopin’s C-sharp minor Nocturne as its basis.
 
-[Piece folder](../../Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/) · [Piano part](../../Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Piano.pdf) · [Full score](../../Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Full%20Score.pdf)
+[Piece folder](../../Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/) · [Piano part PDF](../../Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Piano.pdf) · [Piano part MusicXML](../../Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Piano.musicxml) · [Full score](../../Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Full%20Score.pdf)
 
 [Warm-up PDF](Piano-Warm-Up.pdf) · [Warm-up MusicXML](Piano-Warm-Up.musicxml) · From the Music root, run `make piano-warm-up`.
 

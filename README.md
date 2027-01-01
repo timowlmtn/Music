@@ -21,6 +21,12 @@ Start with the [catalog](#catalog) to find a piece and its scores. Open the READ
 | Þú ert sólin                  | Ólafur Arnalds ensemble transcription by Adam Burgess.                                               | [Folder](Olafur%20Arnaulds/thu-ert-solin/) · [Notes](Olafur%20Arnaulds/thu-ert-solin/README.md)                                 | [Full score](Olafur%20Arnaulds/thu-ert-solin/01.%20pu%20ert%20solin%20-%20%28SCORE%29.pdf)                                                                                                                                                                                                                                                      | —                                                                                                                |
 | Tunglið                       | Ólafur Arnalds ensemble transcription by Adam Burgess.                                               | [Folder](Olafur%20Arnaulds/tunglid/) · [Notes](Olafur%20Arnaulds/tunglid/README.md)                                             | [Full score](Olafur%20Arnaulds/tunglid/03.%20Tungli%2BU%CC%9B%20-%20%28SCORE%29.pdf)                                                                                                                                                                                                                                                            | —                                                                                                                |
 
+### The Chopin Project
+
+| Piece | Description | Folder and notes | Current scores | Playback |
+| --- | --- | --- | --- | --- |
+| Reminiscence | Ólafur Arnalds’s piano part based on Chopin’s C-sharp minor Nocturne. | [Folder](Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/) · [Notes](Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/README.md) | [Piano MusicXML](Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Piano.musicxml) · [Piano PDF](Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Piano.pdf) · [Full score](Olafur%20Arnaulds/The%20Chopin%20Project/Reminiscence/Reminiscence%20-%20Full%20Score.pdf) | `make reminiscence` |
+
 ### Island Songs
 
 Ólafur Arnalds’s seven pieces share the [source score folder](Olafur%20Arnaulds/island-songs/).

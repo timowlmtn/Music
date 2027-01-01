@@ -11,7 +11,7 @@ UV ?= uv
 PLAYER := tools/play_midi.py
 PLAY_FLAGS ?=
 
-PLAY_TARGETS := ceremony hoppipolla-satb hoppipolla-satb-english hoppipolla-solo-english huron-carol murder-in-the-starling-nation piano-warm-up the-layers
+PLAY_TARGETS := ceremony hoppipolla-satb hoppipolla-satb-english hoppipolla-solo-english huron-carol murder-in-the-starling-nation piano-warm-up reminiscence the-layers
 
 ceremony_SCORE := Joy Division/Ceremony/Ceremony - Voice and Piano.musicxml
 ceremony_LABEL := Ceremony, voice and piano
@@ -27,16 +27,19 @@ murder-in-the-starling-nation_SCORE := My Music/Murder in the Starling Nation/Sc
 murder-in-the-starling-nation_LABEL := Murder in the Starling Nation
 piano-warm-up_SCORE := My Lessons/Week 1 - Reminiscence/Piano-Warm-Up.musicxml
 piano-warm-up_LABEL := Piano Warm-Up in C and G
+reminiscence_SCORE := Olafur Arnaulds/The Chopin Project/Reminiscence/Reminiscence - Piano.musicxml
+reminiscence_LABEL := Reminiscence, piano
 the-layers_SCORE := Olafur Arnaulds/loftid-verdur-skyndilega-kalt/The Layers - Tenor and Piano.musicxml
 the-layers_LABEL := The Layers
 
 shell_quote = '$(subst ','"'"',$(1))'
 
-.PHONY: help install list-scores play hoppipolla $(PLAY_TARGETS)
+.PHONY: help install list-scores check-score play hoppipolla $(PLAY_TARGETS)
 
 help:
 	@printf '%s\n' 'make install                         Set up the macOS playback runtime'
 	@printf '%s\n' 'make (or make play)                  Browser WAV player'
+	@printf '%s\n' 'make check-score SCORE="..."         Verify a score in the catalog and player'
 	@$(foreach target,$(PLAY_TARGETS),printf '%-36s %s\n' $(call shell_quote,make $(target)) $(call shell_quote,$($(target)_LABEL));)
 
 install:
@@ -65,6 +68,9 @@ install:
 
 list-scores:
 	@$(foreach target,$(PLAY_TARGETS),printf '%s\t%s\t%s\n' $(call shell_quote,$(target)) $(call shell_quote,$($(target)_LABEL)) $(call shell_quote,$($(target)_SCORE));)
+
+check-score:
+	@"$(PYTHON)" tools/check_score.py $(call shell_quote,$(SCORE))
 
 play:
 	"$(UV)" run --python "$(PYTHON)" --with-requirements tools/wav_player_requirements.txt \

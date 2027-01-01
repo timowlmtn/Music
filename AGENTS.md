@@ -15,8 +15,10 @@ continuing earlier work.
 - Credit Tim Burns as composer of his original work under `My Music`. Acknowledge Asa Spring’s teaching or collaboration
   for a piece when the project notes or Tim identify his role. Attribute specific musical suggestions only when the
   source identifies who made them.
-- When adding or revising a piece, update its README and its root catalog entry as needed. Check that the relative links
-  resolve and that documented playback commands select the intended scores.
+- When adding or revising a piece, update its README and its root catalog entry as needed. Check that the relative links resolve.
+- When a task creates or replaces a current playable score, follow the [score registration skill](skills/register-score/SKILL.md).
+  This includes format conversions and piano-only parts used in lessons. Before handing back the file, run
+  `make check-score SCORE="<repository-relative score path>"` to verify the piece notes, catalog, and browser list.
 
 ## MIDI playback
 
