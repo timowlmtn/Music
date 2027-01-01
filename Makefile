@@ -11,7 +11,7 @@ UV ?= uv
 PLAYER := tools/play_midi.py
 PLAY_FLAGS ?=
 
-PLAY_TARGETS := ceremony hoppipolla-satb hoppipolla-satb-english hoppipolla-solo-english huron-carol murder-in-the-starling-nation piano-warm-up reminiscence the-layers
+PLAY_TARGETS := ceremony hoppipolla-satb hoppipolla-satb-english hoppipolla-solo-english huron-carol murder-in-the-starling-nation piano-warm-up reminiscence the-layers this-womans-work
 
 ceremony_SCORE := Joy Division/Ceremony/Ceremony - Voice and Piano.musicxml
 ceremony_LABEL := Ceremony, voice and piano
@@ -31,6 +31,8 @@ reminiscence_SCORE := Olafur Arnaulds/The Chopin Project/Reminiscence/Reminiscen
 reminiscence_LABEL := Reminiscence, piano
 the-layers_SCORE := Olafur Arnaulds/loftid-verdur-skyndilega-kalt/The Layers - Tenor and Piano.musicxml
 the-layers_LABEL := The Layers
+this-womans-work_SCORE := Kate Bush/This Woman's Work/This Woman's Work - Ab Major.musicxml
+this-womans-work_LABEL := This Woman’s Work · tenor and piano
 
 shell_quote = '$(subst ','"'"',$(1))'
 

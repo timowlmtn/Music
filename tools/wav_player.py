@@ -375,6 +375,11 @@ h2 { font-size: 1.25rem; margin: 0; }
   background: #fff;
 }
 #score-pages > svg + svg { margin-top: .6rem; }
+#score-pages .harm > text {
+  transform: scale(.72);
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
 #score-pages .system > .measure ~ .measure .mNum { display: none; }
 #score-pages .is-sounding .notehead { fill: #b52a46; stroke: #b52a46; stroke-width: 22; }
 #score-pages .is-sounding .stem { stroke: #b52a46; }

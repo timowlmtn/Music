@@ -1,3 +1,15 @@
+function registerMusicFonts(svg) {
+  // Embedded SVG styles cannot register fonts from inside the player's shadow DOM.
+  const faces = /@font-face\s*\{\s*font-family:\s*'([^']+)';\s*src:\s*url\((data:font\/woff2;base64,[A-Za-z0-9+/=]+)\)/g;
+  for (const style of svg.querySelectorAll("style")) {
+    for (const [, family, source] of style.textContent.matchAll(faces)) {
+      if (![...document.fonts].some(font => font.family === family)) {
+        document.fonts.add(new FontFace(family, `url(${source})`));
+      }
+    }
+  }
+}
+
 export default function mountPlayer({ parentElement, data, setStateValue }) {
   const song = parentElement.querySelector("#song");
   const start = parentElement.querySelector("#start");
@@ -242,6 +254,7 @@ export default function mountPlayer({ parentElement, data, setStateValue }) {
       const parser = new DOMParser();
       sheet.replaceChildren(...score.pages.map(page => {
         const svg = parser.parseFromString(page, "image/svg+xml").documentElement;
+        registerMusicFonts(svg);
         return document.importNode(svg, true);
       }));
       frames = score.frames;
