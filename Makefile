@@ -11,7 +11,7 @@ UV ?= uv
 PLAYER := tools/play_midi.py
 PLAY_FLAGS ?=
 
-PLAY_TARGETS := ceremony hoppipolla-satb hoppipolla-satb-english hoppipolla-solo-english huron-carol murder-in-the-starling-nation the-layers
+PLAY_TARGETS := ceremony hoppipolla-satb hoppipolla-satb-english hoppipolla-solo-english huron-carol murder-in-the-starling-nation piano-warm-up the-layers
 
 ceremony_SCORE := Joy Division/Ceremony/Ceremony - Voice and Piano.musicxml
 ceremony_LABEL := Ceremony, voice and piano
@@ -25,6 +25,8 @@ huron-carol_SCORE := Bruce Cockburn/The Huron Carol/MusicXML/The Huron Carol - F
 huron-carol_LABEL := The Huron Carol
 murder-in-the-starling-nation_SCORE := My Music/Murder in the Starling Nation/Scores/Murder in the Starling Nation - Final.musicxml
 murder-in-the-starling-nation_LABEL := Murder in the Starling Nation
+piano-warm-up_SCORE := My Lessons/Week 1 - Reminiscence/Piano-Warm-Up.musicxml
+piano-warm-up_LABEL := Piano Warm-Up in C and G
 the-layers_SCORE := Olafur Arnaulds/loftid-verdur-skyndilega-kalt/The Layers - Tenor and Piano.musicxml
 the-layers_LABEL := The Layers
 
